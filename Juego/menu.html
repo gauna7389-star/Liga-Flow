@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liga Flow</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+/* ===============================
+   ESTILO GENERAL
+   =============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: url("img/titulos del mc/fondou.png") center/cover no-repeat fixed;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow-x: hidden;
+}
+
+/* Fondo decorativo */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 60% 50%, rgba(0, 100, 255, 0.25), transparent 70%),
+              radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.05), transparent 80%);
+  z-index: -1;
+}
+
+/* CABECERA */
+header {
+  text-align: left;
+  width: 100%;
+  padding: 20px 60px;
+}
+header h1 {
+  font-size: 3rem;
+  color: #00bfff;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 191, 255, 0.7);
+}
+header p {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* CONTENEDOR DE TARJETAS */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr; /* Carta principal + contenedor secundario */
+  gap: 12px;
+  margin: 20px 60px;
+  justify-items: start;
+  align-items: start;
+}
+
+/* CARTA PRINCIPAL */
+.menu-card.vertical {
+  grid-row: span 2;
+  width: 400px;
+  height: 480px;
+  background: url("img/Mc/arkano.avif") center/cover no-repeat;
+  border-radius: 22px;
+  border: 3px solid rgba(0, 191, 255, 0.3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 15px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.3rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.menu-card.vertical:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 60px rgba(0, 191, 255, 1);
+}
+
+/* CONTENEDOR SECUNDARIO (2x2) */
+.secondary-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px; /* Poco espacio entre cartas */
+}
+
+/* CARTAS SECUNDARIAS */
+.menu-card {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(20,20,35,0.85), rgba(0,0,0,0.9));
+  border: 2px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.menu-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(0,191,255,0.7);
+}
+
+/* Fondo imagen cartas secundarias */
+#cuadro2 { background: url("img/mc/chuty.webp") center/cover no-repeat; }
+#cuadro3 { background: url("img/mc/elmenor.jpg") center/cover no-repeat; }
+#cuadro4 { background: url("img/mc/dtoke.jpg") center/cover no-repeat; }
+#cuadro5 { background: url("img/mc/Gazir.jpg") center/cover no-repeat; }
+
+/* Overlay degradado */
+.menu-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  border-radius: 22px;
+  z-index: 0;
+}
+.menu-card span {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* FREESTYLER DERECHA */
+.freestyler-zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 420px; /* ocupa todo el lado derecho */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.freestyler-zone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mantiene proporción sin deformar */
+}
+
+/* Animación glow */
+@keyframes glow {
+  0%,100%{ box-shadow:0 0 15px rgba(0,191,255,0.6);}
+  50%{ box-shadow:0 0 30px rgba(0,191,255,1);}
+}
+.menu-card:hover { animation: glow 1.2s ease-in-out infinite alternate; }
+
+/* RESPONSIVE */
+@media (max-width: 1400px) {
+  .menu-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .menu-card.vertical { width: 360px; height: 440px; }
+  .menu-card { width: 220px; height: 240px; }
+  .freestyler-zone { display: none; }
+}
+@media (max-width: 1000px) {
+  .menu-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .menu-card.vertical { width: 300px; height: 400px; }
+  .menu-card { width: 200px; height: 220px; }
+}
+@media (max-width: 700px) {
+  .menu-grid { grid-template-columns: 1fr; gap: 6px; justify-items: center; }
+  .menu-card.vertical { width: 90%; height: 300px; }
+  .menu-card { width: 90%; height: 250px; }
+}
+.freestyler-zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  background: transparent; /* Ojo: que sea transparente */
+}
+
+.freestyler-zone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  
+}
+/* Avatar miniatura */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0,191,255,0.6);
+  box-shadow: 0 0 8px rgba(0,191,255,0.6);
+}
+
+/* Ranking item actualizado (con avatar) */
+.rank-item {
+  display: grid;
+  grid-template-columns: 40px 50px 1fr 60px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(0,191,255,0.25);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+  transition: 0.25s ease;
+}
+
+.rank-item .pos {
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-align: center;
+  color: #00bfff;
+}
+
+.rank-item .name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rank-item .score {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffd95e;
+  text-align: right;
+}
+
+.rank-item .title {
+  grid-column: span 4;
+  font-size: 0.85rem;
+  color: #ccc;
+  margin-top: 2px;
+}
+
+.rank-item:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(0,191,255,0.7);
+}
+/* CONTENEDOR GENERAL */
+.top10-container {
+    width: 380px;
+    padding: 20px;
+    margin-left: 20px;
+}
+
+/* TÍTULO */
+.top10-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #00eaff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+/* TABLA */
+.top10-table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* FILA */
+.rank-row {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(0,200,255,0.35);
+    border-radius: 12px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 30px 45px 1fr 50px;
+    align-items: center;
+    transition: 0.25s ease;
+}
+
+.rank-row:hover {
+    background: rgba(0,200,255,0.18);
+    transform: translateX(6px);
+}
+
+/* POSICIÓN */
+.pos {
+    font-size: 1.4rem;
+    color: #00eaff;
+    font-weight: 900;
+}
+
+/* AVATAR */
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00eaff;
+}
+
+/* NOMBRE */
+.name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* PUNTAJE */
+.score {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #ffe77b;
+}
+
+/* SUBTÍTULO */
+.title {
+    grid-column: 1 / 5;
+    font-size: 0.85rem;
+    color: #cccccc;
+    margin-top: 4px;
+}
+
+/* BARRA DE NIVEL */
+.bar {
+    grid-column: 1 / 5;
+    height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00eaff, #0077ff);
+}
+
+/* --- CONTENEDOR GENERAL DEL TOP 10 --- */
+.top10-container {
+    position: absolute;      /* Se posiciona respecto al body */
+    top: 180px;              /* Ajustá si querés moverla más arriba/abajo */
+    right: 40px;             /* La pega a la derecha */
+    width: 420px;            /* Ancho perfecto para que entren los 10 sin scroll */
+    padding: 20px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    border-radius: 18px;
+    color: white;
+}
+
+/* Título */
+.top10-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Tabla vertical fina */
+.top10-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Cada fila */
+.rank-row {
+    display: grid;
+    grid-template-columns: 30px 50px 1fr 50px;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+
+/* Número */
+.pos {
+    font-size: 22px;
+    font-weight: bold;
+    align-self: center;
+}
+
+/* Foto */
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Nombre */
+.name {
+    font-size: 18px;
+    font-weight: bold;
+    align-self: center;
+}
+
+/* Puntaje */
+.score {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+    align-self: center;
+}
+
+/* Títulos */
+.title {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+/* Barra */
+.bar {
+    grid-column: 1 / -1;
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #00ff7f;
+    border-radius: 4px;
+}
+
+
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Liga Flow</h1>
+  <p>Batallas de Freestyle</p>
+</header>
+
+<div class="menu-grid">
+  <!-- Carta Principal -->
+  <a href="pelea/elegi.html" class="menu-card vertical" id="cuadro1">
+    Juega Ya
+    <span class="mode-desc">Elige tu MC y desafía a tu rival</span>
+  </a>
+
+  <!-- Contenedor de las 4 cartas secundarias -->
+  <div class="secondary-cards">
+    <a href="modo carrera/carrera.html" class="menu-card" id="cuadro2">
+      Mi Carrera
+      <span class="mode-desc">Sigue tu progreso</span>
+    </a>
+    <a href="competiciones/competiciones.html" class="menu-card" id="cuadro3">
+      Competiciones
+      <span class="mode-desc">Participa en torneos</span>
+    </a>
+    <a href="tipos/diferentes.html" class="menu-card" id="cuadro4">
+      Freestyles
+      <span class="mode-desc">Todas las competiciones y MCs</span>
+    </a>
+    <a href="info.html" class="menu-card" id="cuadro5">
+      Info
+      <span class="mode-desc">Reglas y torneos</span>
+    </a>
+  </div>
+</div>
+
+<div class="top10-container">
+
+    <h2 class="top10-title">TOP 10 FREESTYLERS</h2>
+
+    <div class="top10-table">
+
+        <!-- 1 -->
+        <div class="rank-row">
+            <span class="pos">1</span>
+            <img src="img/Mc/chuty.webp" class="avatar">
+            <span class="name">Chuty</span>
+            <span class="score">99.1</span>
+            <div class="title">Campeon de FMS España 2024 , Redbull Internacional 2024 y FMS World Series 2024</div>
+            <div class="bar"><div class="bar-fill" style="width: 99%;"></div></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="rank-row">
+            <span class="pos">2</span>
+            <img src="img/Mc/Aczino.webp" class="avatar">
+            <span class="name">Aczino</span>
+            <span class="score">98.4</span>
+            <div class="title">Campeon de FMS Internacional 2025</div>
+            <div class="bar"><div class="bar-fill" style="width: 98%;"></div></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="rank-row">
+            <span class="pos">3</span>
+            <img src="img/Mc/Gazir.jpg" class="avatar">
+            <span class="name">Gazir</span>
+            <span class="score">97.3</span>
+            <div class="title">Campeon de Redbull Nacional España 2024 y Redbull Internacional 2024</div>
+            <div class="bar"><div class="bar-fill" style="width: 97%;"></div></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="rank-row">
+            <span class="pos">4</span>
+            <img src="img/Mc/bnet.jpg" class="avatar">
+            <span class="name">Bnet</span>
+            <span class="score">96.8</span>
+            <div class="title">Campeon de Redbull Nacional España 2025</div>
+            <div class="bar"><div class="bar-fill" style="width: 96%;"></div></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="rank-row">
+            <span class="pos">5</span>
+            <img src="img/Mc/larrix.jpg" class="avatar">
+            <span class="name">Larrix</span>
+            <span class="score">95.2</span>
+            <div class="title">Campeon de Fms Internacional 2024 y Redbull Nacional Argentina 2025</div>
+            <div class="bar"><div class="bar-fill" style="width: 95%;"></div></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="rank-row">
+            <span class="pos">6</span>
+            <img src="img/Mc/mecha.jpg" class="avatar">
+            <span class="name">Mecha</span>
+            <span class="score">94.7</span>
+            <div class="title">Campeon de FMS Argentina 2024</div>
+            <div class="bar"><div class="bar-fill" style="width: 94%;"></div></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="rank-row">
+            <span class="pos">7</span>
+            <img src="img/Mc/elmenor.jpg" class="avatar">
+            <span class="name">El Menor</span>
+            <span class="score">93.9</span>
+            <div class="title">Campeón de FMS chile 2024 y Redbull Nacional de chile 2024</div>
+            <div class="bar"><div class="bar-fill" style="width: 93%;"></div></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="rank-row">
+            <span class="pos">8</span>
+            <img src="img/Mc/teorema.webp" class="avatar">
+            <span class="name">Teorema</span>
+            <span class="score">93.2</span>
+            <div class="title">MVP de FMS Argentina</div>
+            <div class="bar"><div class="bar-fill" style="width: 93%;"></div></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="rank-row">
+            <span class="pos">9</span>
+            <img src="img/Mc/arkano.avif" class="avatar">
+            <span class="name">Arkano</span>
+            <span class="score">92.5</span>
+            <div class="title">Revelacion de FMS España</div>
+            <div class="bar"><div class="bar-fill" style="width: 92%;"></div></div>
+        </div>
+
+        <!-- 10 -->
+        <div class="rank-row">
+            <span class="pos">10</span>
+            <img src="img/Mc/fatn.jpeg" class="avatar">
+            <span class="name">Fat N</span>
+            <span class="score">91.8</span>
+            <div class="title">Campeón de Redbull Internacional 20 años</div>
+            <div class="bar"><div class="bar-fill" style="width: 91%;"></div></div>
+        </div>
+
+    </div>
+</div>
+
+
+</body>
+</html>

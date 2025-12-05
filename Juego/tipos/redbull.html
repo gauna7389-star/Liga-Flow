@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Bull - Liga Flow</title>
+<link rel="stylesheet" href="index.css">
+<style>
+/* Encabezado */
+header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+header h1 {
+    color: #ffcc00;
+    font-size: 3rem;
+    text-shadow: 2px 2px 5px #000;
+}
+
+header p {
+    color: #ccc;
+    font-size: 1.2rem;
+}
+
+/* Título de la sección */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #ff0000;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px #000;
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 4px;
+    background: #ff0000;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Contenedor de ligas */
+.leagues-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 90%;
+    margin: 0 auto 50px auto;
+}
+
+/* Tarjeta */
+.league-card {
+    background: linear-gradient(145deg, #222, #333);
+    border: 3px solid #ff0000;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.league-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(255, 0, 0, 0.5);
+}
+
+.league-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: #111;
+    border-bottom: 3px solid #ffcc00;
+    padding: 10px;
+}
+
+.league-card h3 {
+    font-size: 1.5rem;
+    color: #ffcc00;
+    text-shadow: 1px 1px 3px #000;
+    padding: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Liga Flow</h1>
+    <p>Explorá todas las competiciones</p>
+</header>
+
+<h2 class="section-title">Todas las competiciones</h2>
+
+<div class="leagues-container">
+    <!-- 🌍 INTERNACIONAL -->
+    <a href="ligas/rb_internacional.html" class="league-card">
+        <img src="img/titulos del mc/Godlevel.jpg" alt="Red Bull Internacional">
+        <h3>God Level</h3>
+    </a>
+    <!-- 🌍 INTERNACIONAL -->
+    <a href="ligas/rb_internacional.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Internacional">
+        <h3>Red Bull Internacional</h3>
+    </a>
+
+    <!-- 🏆 NACIONALES -->
+    <a href="ligas/rb_argentina.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional Argentina">
+        <h3>Red Bull Nacional Argentina</h3>
+    </a>
+
+    <a href="ligas/rb_espana.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional España">
+        <h3>Red Bull Nacional España</h3>
+    </a>
+
+    <a href="ligas/rb_peru.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional Perú">
+        <h3>Red Bull Nacional Perú</h3>
+    </a>
+
+    <a href="ligas/rb_chile.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional Chile">
+        <h3>Red Bull Nacional Chile</h3>
+    </a>
+
+    <a href="ligas/rb_colombia.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional Colombia">
+        <h3>Red Bull Nacional Colombia</h3>
+    </a>
+
+    <a href="ligas/rb_mexico.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Nacional México">
+        <h3>Red Bull Nacional México</h3>
+    </a>
+
+    <!-- 🥉 REGIONALES -->
+    <a href="ligas/rb_reg_argentina.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional Argentina">
+        <h3>Red Bull Regional Argentina</h3>
+    </a>
+
+    <a href="ligas/rb_reg_colombia.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional Colombia">
+        <h3>Red Bull Regional Colombia</h3>
+    </a>
+
+    <a href="ligas/rb_reg_mexico.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional México">
+        <h3>Red Bull Regional México</h3>
+    </a>
+
+    <a href="ligas/rb_reg_espana.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional España">
+        <h3>Red Bull Regional España</h3>
+    </a>
+
+    <a href="ligas/rb_reg_chile.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional Chile">
+        <h3>Red Bull Regional Chile</h3>
+    </a>
+
+    <a href="ligas/rb_reg_peru.html" class="league-card">
+        <img src="img/titulos del mc/redbull.png" alt="Red Bull Regional Perú">
+        <h3>Red Bull Regional Perú</h3>
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Freestyler – Modo Carrera</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- CSS dedicado SOLO a esta página -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="crear-body">
+
+  <!-- Fondo estilo FIFA -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- ==========================================================
+       HEADER FIFA
+  =========================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+
+      <div class="brand">
+        <img src="img/logo.png" class="logo" alt="logo">
+        <div>
+          <h1 class="title">Crear Freestyler</h1>
+          <p class="subtitle">Editor avanzado — Modo Carrera</p>
+        </div>
+      </div>
+
+      <div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+
+      <button class="back-btn" onclick="history.back()">← Volver</button>
+
+    </div>
+  </header>
+
+
+  <!-- ==========================================================
+       CONTENEDOR PRINCIPAL (GRID)
+  =========================================================== -->
+  <main class="crear-grid">
+
+    <!-- =========================================
+         PANEL IZQUIERDO — FORMULARIO COMPLETO
+    ========================================== -->
+    <section class="form-panel">
+
+      <form id="crearForm" autocomplete="off">
+
+                <!-- =======================
+             DATOS BÁSICOS
+        ======================= -->
+        <div class="form-block">
+          <h2>Datos Básicos</h2>
+
+          <label>Nombre artístico</label>
+          <input type="text" id="nombre" placeholder="Emino, Frost, K1ng…" required>
+
+          <label>País</label>
+          <select id="pais" required>
+            <option value="">Seleccionar…</option>
+            <option>Argentina</option>
+            <option>España</option>
+            <option>México</option>
+            <option>Chile</option>
+            <option>Uruguay</option>
+            <option>Perú</option>
+          </select>
+
+          <label>Edad</label>
+          <input type="number" id="edad" min="13" max="45" value="18">
+
+          <label>Crew / Grupo</label>
+          <input type="text" id="crew" placeholder="Flow Mafia, La Plaza…">
+        </div>
+
+
+        <!-- =======================
+             ESTILO PRINCIPAL
+        ======================= -->
+        <div class="form-block">
+          <h2>Estilos</h2>
+
+          <label>Estilo principal</label>
+          <select id="estiloPrincipal" required>
+            <option value="">Seleccionar…</option>
+            <option>Flow</option>
+            <option>Punchline</option>
+            <option>Respuesta</option>
+            <option>Técnica</option>
+            <option>Carisma</option>
+          </select>
+
+          <label>Estilo secundario</label>
+          <select id="estiloSecundario">
+            <option>Ninguno</option>
+            <option>Flow</option>
+            <option>Punchline</option>
+            <option>Respuesta</option>
+            <option>Técnica</option>
+            <option>Carisma</option>
+          </select>
+        </div>
+
+
+        <!-- =======================
+             FOTO / AVATAR
+        ======================= -->
+        <div class="form-block">
+          <h2>Foto / Avatar</h2>
+          <p class="mini-text">Podés subir una foto real o usar la predeterminada.</p>
+
+          <input type="file" id="inputFoto" accept="image/*">
+          <button type="button" id="btnQuitarFoto" class="btn-small">Quitar foto</button>
+        </div>
+
+
+        <!-- =======================
+             COLOR DE TARJETA
+        ======================= -->
+        <div class="form-block">
+          <h2>Color de tarjeta</h2>
+          <input type="color" id="colorTarjeta" value="#ffd700">
+        </div>
+
+
+        <!-- =======================
+             BIO DEL JUGADOR
+        ======================= -->
+        <div class="form-block">
+          <h2>Biografía</h2>
+          <textarea id="bio" maxlength="250" placeholder="Contanos tu historia, motivación, estilo…"></textarea>
+        </div>
+
+
+        <!-- =======================
+             STATS — 350 PUNTOS
+        ======================= -->
+        <div class="form-block stats-block">
+          <h2>Estadísticas — 350 puntos disponibles</h2>
+
+          <div class="stats-grid">
+
+            <label>Flow
+              <input class="statInput" id="stFlow" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Punchline
+              <input class="statInput" id="stPunch" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Estructura
+              <input class="statInput" id="stEstru" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Respuesta
+              <input class="statInput" id="stResp" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Inteligencia
+              <input class="statInput" id="stIntel" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Agresividad
+              <input class="statInput" id="stAgres" type="number" min="30" max="99" value="50">
+            </label>
+
+            <label>Carisma
+              <input class="statInput" id="stCarisma" type="number" min="30" max="99" value="50">
+            </label>
+
+          </div>
+
+          <p class="restantes">Puntos restantes: <strong id="puntosRestantes">350</strong></p>
+        </div>
+
+
+  <!-- SKILLS EXTRA -->
+<div class="form-block">
+  <h2>Skills especiales</h2>
+
+  <div class="skills-grid">
+    <div class="skill-tile" data-skill="Double-Timer">Double-Timer</div>
+    <div class="skill-tile" data-skill="Aceleración de Flow">Aceleración de Flow</div>
+    <div class="skill-tile" data-skill="Golpe Crítico">Golpe Crítico</div>
+    <div class="skill-tile" data-skill="Respuesta Instantánea">Respuesta Instantánea</div>
+    <div class="skill-tile" data-skill="Modo Demonio">Modo Demonio</div>
+  </div>
+</div>
+
+
+        <!-- =======================
+             BOTONES
+        ======================= -->
+        <div class="form-actions">
+          <button id="btnCrear" type="submit" class="btn-big">Crear Freestyler</button>
+          <button id="btnCancelar" type="button" class="btn-cancel" onclick="history.back()">Cancelar</button>
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- =========================================
+         PANEL DERECHO — PREVIEW FIFA XL
+    ========================================== -->
+    <section class="preview-panel">
+
+      <div id="previewCard" class="preview-card">
+
+        <div id="previewBanner" class="preview-banner"></div>
+
+        <img id="previewFoto" class="preview-photo" src="img/default.png">
+
+        <h2 id="previewNombre" class="preview-name">Nombre</h2>
+        <p id="previewPais" class="preview-pais">País</p>
+
+        <div class="preview-media" id="previewMedia">—</div>
+
+        <ul class="preview-stats">
+          <li>Flow: <span id="pFlow">50</span></li>
+          <li>Punchline: <span id="pPunch">50</span></li>
+          <li>Estructura: <span id="pEstru">50</span></li>
+          <li>Respuesta: <span id="pResp">50</span></li>
+          <li>Inteligencia: <span id="pIntel">50</span></li>
+          <li>Agresividad: <span id="pAgres">50</span></li>
+          <li>Carisma: <span id="pCarisma">50</span></li>
+        </ul>
+
+        <div class="preview-skills">
+          <h3>Skills</h3>
+          <ul id="previewSkills"></ul>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       SCRIPTS
+  =========================================================== -->
+  <script src="crear.js"></script>
+  <script src="saveManager.js"></script>
+
+</body>
+</html>

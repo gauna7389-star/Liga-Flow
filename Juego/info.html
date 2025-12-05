@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info - Liga Flow</title>
+<link rel="stylesheet" href="index.css">
+<style>
+/* Decoración específica para info.html */
+.info-container {
+    width: 90%;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.info-container section {
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 2px solid #ff0000;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.info-container h2, .info-container h3 {
+    text-align: center;
+}
+
+.elite-header {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.elite-header img {
+    width: 120px;
+    height: auto;
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.elite-header img:hover {
+    transform: scale(1.1);
+}
+
+.elite-list li {
+    list-style: none;
+    margin: 8px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+.elite-list li:before {
+    content: "🔥";
+    position: absolute;
+    left: -25px;
+}
+
+.ander-list li {
+    list-style: none;
+    margin: 6px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+.ander-list li:before {
+    content: "⭐";
+    position: absolute;
+    left: -25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Liga Flow</h1>
+    <p>Información sobre modos de juego y competiciones</p>
+</header>
+
+<div class="info-container">
+
+    <section>
+        <h2>Modos de Juego</h2>
+        <ul>
+            <li><strong>Juega Ya (1 vs 1):</strong> Selecciona tu MC y desafía a otro MC controlado por la IA.</li>
+            <li><strong>Mi Carrera:</strong> Modo más difícil donde progresás subiendo niveles y enfrentando MCs más fuertes.</li>
+            <li><strong>Freestyles:</strong> Muestra todos los MCs disponibles con sus estadísticas y títulos.</li>
+            <li><strong>Competiciones:</strong> Torneos y desafíos especiales que se podrán desbloquear más adelante.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Estadísticas de los MCs</h2>
+        <p>Cada MC tiene 6 categorías:</p>
+        <ul>
+            <li><strong>Flow:</strong> Fluidez y ritmo al rapear.</li>
+            <li><strong>Estructura:</strong> Organización de rimas y versos.</li>
+            <li><strong>Inteligencia:</strong> Creatividad y originalidad de las rimas.</li>
+            <li><strong>Respuesta:</strong> Rapidez para contestar al rival.</li>
+            <li><strong>Punchline:</strong> Fuerza de los golpes de rima.</li>
+            <li><strong>Agresividad:</strong> Intensidad y presencia en la batalla.</li>
+        </ul>
+        <p>La media final se calcula como promedio de estas 6 categorías (máximo 99).</p>
+    </section>
+
+    <section>
+        <div class="elite-header">
+            <img src="img/titulos del mc/worldseries.jpg" alt="FMS World Series">
+            <img src="img/titulos del mc/FMs.jpg" alt="FMS Internacional">
+            <img src="img/titulos del mc/redbull.png" alt="Red Bull Internacional">
+            <img src="img/titulos del mc/Godlevel.jpg" alt="God Level">
+            <img src="img/titulos del mc/fmsarg.jpg" alt="FMS World Series">
+            <img src="img/titulos del mc/fmsesp.png" alt="FMS Internacional">
+            <img src="img/titulos del mc/fmschile.jpg" alt="Red Bull Internacional">
+            <img src="img/titulos del mc/fmsperu.png" alt="God Level">
+            <img src="img/titulos del mc/fmsmex.jpg" alt="Red Bull Internacional">
+            <img src="img/titulos del mc/fmscaribe.jpg" alt="God Level">
+            <img src="img/titulos del mc/fmscol.webp" alt="Red Bull Internacional">
+            <img src="img/titulos del mc/Fmsurbano.jpg" alt="God Level">
+        </div>
+
+        <h3 style="color:#ff0000;">Élite</h3>
+        <ul class="elite-list">
+            <li style="font-size: 28px; font-weight:bold; color:#ff3300;">FMS World Series</li>
+            <li style="color:#ff0000;">FMS Internacional</li>
+            <li style="color:#ff0000;">Red Bull Internacional</li>
+            <li style="color:#ff0000;">God Level</li>
+            <li style="color:#ff0000;">FMS Argentina</li>
+            <li style="color:#ff0000;">FMS España</li>
+            <li style="color:#ff0000;">FMS México</li>
+            <li style="color:#ff0000;">FMS Perú</li>
+            <li style="color:#ff0000;">FMS Chile</li>
+            <li style="color:#ff0000;">FMS Caribe</li>
+            <li style="color:#ff0000;">FMS Colombia</li>
+            <li style="color:#ff0000;">Red Bull Nacional Argentina</li>
+            <li style="color:#ff0000;">Red Bull Nacional España</li>
+            <li style="color:#ff0000;">Red Bull Nacional Perú</li>
+            <li style="color:#ff0000;">Red Bull Nacional Chile</li>
+            <li style="color:#ff0000;">Red Bull Nacional Colombia</li>
+            <li style="color:#ff0000;">Red Bull Nacional México</li>
+        </ul>
+
+        <h3 style="color:#fff;">Ander</h3>
+        <ul class="ander-list">
+            <li>FMs Urbano</li>
+            <li>Red Bull Regional Argentina</li>
+            <li>Red Bull Regional Colombia</li>
+            <li>Red Bull Regional México</li>
+            <li>Red Bull Regional España</li>
+            <li>Red Bull Regional Chile</li>
+            <li>Red Bull Regional Perú</li>
+            <li>Gold Battle</li>
+            <li>Supremacía MC</li>
+            <li>BDM (Batalla de Maestros)</li>
+            <li>The Survival League</li>
+            <li>DEM Battles</li>
+            <li>El Draft</li>
+            <li>Liga Venom Freestyle Mexicano</li>
+            <li>Liga Bazooka Batallas Escritas</li>
+            <li>Nacional General Rap</li>
+        </ul>
+    </section>
+
+</div>
+
+</body>
+</html>

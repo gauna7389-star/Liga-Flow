@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Liga Flow — Selección (Simular / Jugar)</title>
+<style>
+/* ==== ESTILO GENERAL ==== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #222 100%);
+  color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: linear-gradient(90deg, #000, #222, #000);
+  border-bottom: 2px solid #c6a64e;
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.15);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffd24d;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.mode-btn {
+  background: none;
+  border: 2px solid #ffd24d;
+  color: #ffd24d;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mode-btn:hover {
+  background: #ffd24d;
+  color: #111;
+}
+.mode-btn.active {
+  background: #ffd24d;
+  color: #111;
+}
+
+/* ==== TEXTOS ==== */
+.h-intro {
+  text-align: center;
+  margin: 20px auto;
+  font-size: 1.1rem;
+  color: #ddd;
+}
+
+.selection-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #ffd24d;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+/* ==== CONTENEDOR DE CARTAS ==== */
+.container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  justify-items: center;
+  padding: 20px 40px;
+}
+
+/* ==== CARTAS ==== */
+.freestyle-card {
+  width: 180px;
+  background: linear-gradient(180deg, #111 0%, #1c1c1c 80%);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+.freestyle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
+}
+
+/* ==== FOTO ==== */
+.mc-photo img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 2px solid #ffd24d;
+}
+
+/* ==== INFO SUPERIOR ==== */
+.mc-name {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffd24d;
+  margin-top: 6px;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+}
+
+.mc-info {
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 4px 0 10px;
+  color: #f8f8f8;
+  font-weight: 600;
+  background: rgba(255, 215, 0, 0.1);
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 4px 0;
+}
+
+/* ==== STATS ==== */
+.mc-stats {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+.mc-stats p {
+  margin: 4px 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ==== COLORES POR MEDIA ==== */
+.freestyle-card[data-media="100"] .mc-stats p,
+.freestyle-card[data-media="99"] .mc-stats p,
+.freestyle-card[data-media="98"] .mc-stats p,
+.freestyle-card[data-media="97"] .mc-stats p,
+.freestyle-card[data-media="96"] .mc-stats p {
+  background: #ff3333; color: #fff;
+}
+
+.freestyle-card[data-media="95"] .mc-stats p {
+  background: #ff6600; color: #fff;
+}
+.freestyle-card[data-media="94"] .mc-stats p,
+.freestyle-card[data-media="93"] .mc-stats p,
+.freestyle-card[data-media="92"] .mc-stats p,
+.freestyle-card[data-media="91"] .mc-stats p {
+  background: #ffcc33; color: #111;
+}
+.freestyle-card[data-media="90"] .mc-stats p,
+.freestyle-card[data-media="89"] .mc-stats p,
+.freestyle-card[data-media="88"] .mc-stats p,
+.freestyle-card[data-media="87"] .mc-stats p,
+.freestyle-card[data-media="86"] .mc-stats p {
+  background: #4dd0ff; color: #000;
+}
+.freestyle-card[data-media="85"] .mc-stats p,
+.freestyle-card[data-media="84"] .mc-stats p,
+.freestyle-card[data-media="83"] .mc-stats p,
+.freestyle-card[data-media="82"] .mc-stats p {
+  background: #70ff70; color: #000;
+}
+.freestyle-card[data-media="81"] .mc-stats p,
+.freestyle-card[data-media="80"] .mc-stats p,
+.freestyle-card[data-media="79"] .mc-stats p,
+.freestyle-card[data-media="78"] .mc-stats p {
+  background: #aaa; color: #000;
+}
+
+/* ==== SELECCIÓN ==== */
+.freestyle-card.selected-player {
+  border: 3px solid #ff3333;
+  box-shadow: 0 0 18px rgba(255, 51, 51, 0.6);
+}
+.freestyle-card.selected-rival {
+  border: 3px solid #00baff;
+  box-shadow: 0 0 18px rgba(0, 186, 255, 0.6);
+}
+
+/* ==== CONTROLES ==== */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: center;
+  margin: 30px auto;
+}
+
+.selection-summary {
+  background: #111;
+  border: 1px solid #ffd24d;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.btn {
+  background: #ffd24d;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 5px;
+}
+.btn:hover {
+  background: #ffea7f;
+  transform: translateY(-2px);
+}
+.btn.secondary {
+  background: transparent;
+  border: 2px solid #ffd24d;
+  color: #ffd24d;
+}
+.btn.secondary:hover {
+  background: #ffd24d;
+  color: #111;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #999;
+  padding: 20px;
+  border-top: 1px solid #444;
+  background: #0d0d0d;
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">Liga Flow</div>
+    <div style="margin-left:8px;color:#bbb">Modo:</div>
+    <div class="mode-toggle" role="tablist" aria-label="Modo de juego">
+      <button id="modeSimBtn" class="mode-btn active" onclick="setMode('simular')">Simular</button>
+      <button id="modePlayBtn" class="mode-btn" onclick="setMode('jugar')">Jugar</button>
+    </div>
+  </div>
+</div>
+
+<p class="h-intro">Elegí tu freestyler y tu rival — luego presioná <strong>Empezar Batalla</strong>. El modo seleccionado definirá a qué página irás.</p>
+<h2 class="selection-title">Elegí hasta 2 MCs (primero jugador, después rival)</h2>
+
+<div class="container" id="cards-container">
+
+  <!-- CHUTY -->
+  <div class="freestyle-card" data-name="Chuty" data-media="96" data-file="chuty.json" data-img="img/chuty.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/chuty.jpg" alt="Chuty"></div>
+    <div class="mc-name">Chuty</div>
+    <div class="mc-info"><strong>Media:</strong> 96 — 🇪🇸</div>
+    <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS España</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 95</p><p><strong>Estructura:</strong> 96</p>
+      <p><strong>Inteligencia:</strong> 96</p><p><strong>Respuesta:</strong> 96</p>
+      <p><strong>Punchline:</strong> 95</p><p><strong>Agresividad:</strong> 93</p>
+    </div>
+  </div>
+
+  <!-- ACZINO -->
+  <div class="freestyle-card" data-name="Aczino" data-media="95" data-file="aczino.json" data-img="img/aczino.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/Aczino.webp" alt="Aczino"></div>
+    <div class="mc-name">Aczino</div>
+    <div class="mc-info"><strong>Media:</strong> 95</div>
+    <div class="mc-info"><strong>Pais:</strong> 🇲🇽 MEXICO</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS MEXICO</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 95</p><p><strong>Estructura:</strong> 94</p>
+      <p><strong>Inteligencia:</strong> 95</p><p><strong>Respuesta:</strong> 95</p>
+      <p><strong>Punchline:</strong> 96</p><p><strong>Agresividad:</strong> 95</p>
+    </div>
+  </div>
+
+  <!-- GAZIR -->
+  <div class="freestyle-card" data-name="Gazir" data-media="94" data-file="gazir.json" data-img="img/gazir.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/gazir.jpg" alt="Gazir"></div>
+    <div class="mc-name">Gazir</div>
+    <div class="mc-info"><strong>Media:</strong> 94 </div>
+    <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS España</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 95</p>
+      <p><strong>Inteligencia:</strong> 97</p><p><strong>Respuesta:</strong> 94</p>
+      <p><strong>Punchline:</strong> 94</p><p><strong>Agresividad:</strong> 95</p>
+    </div>
+  </div>
+
+  <!-- TEOREMA -->
+  <div class="freestyle-card" data-name="Teorema" data-media="92" data-file="teorema.json" data-img="img/teorema.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/teorema.jpg" alt="Teorema"></div>
+    <div class="mc-name">Teorema</div>
+    <div class="mc-info"><strong>Media:</strong> 92 — </div>
+        <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 97</p>
+      <p><strong>Inteligencia:</strong> 91</p><p><strong>Respuesta:</strong> 91</p>
+      <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 88</p>
+    </div>
+  </div>
+
+  <!-- MC Dtoke -->
+<div class="freestyle-card" data-name="Dtoke" data-media="91" data-file="dtoke.json" data-img="mc/dtoke.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/dtoke.jpg" alt="Dtoke"></div>
+  <div class="mc-name">Dtoke</div>
+  <div class="mc-info"><strong>Media:</strong> 91 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 89</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 89</p>
+    <p><strong>Punchline:</strong> 90</p><p><strong>Agresividad:</strong> 97</p>
+  </div>
+</div>
+
+<!-- MC Wos -->
+<div class="freestyle-card" data-name="Wos" data-media="93" data-file="wos.json" data-img="mc/wos.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/wos.jpg" alt="Wos"></div>
+  <div class="mc-name">Wos</div>
+  <div class="mc-info"><strong>Media:</strong> 93 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 93</p><p><strong>Estructura:</strong> 93</p>
+    <p><strong>Inteligencia:</strong> 92</p><p><strong>Respuesta:</strong> 94</p>
+    <p><strong>Punchline:</strong> 93</p><p><strong>Agresividad:</strong> 93</p>
+  </div>
+</div>
+
+<!-- MC Skone -->
+<div class="freestyle-card" data-name="Skone" data-media="91" data-file="skone.json" data-img="mc/skone.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/skone.jpg" alt="Skone"></div>
+  <div class="mc-name">Skone</div>
+  <div class="mc-info"><strong>Media:</strong> 91</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 90</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 92</p>
+    <p><strong>Punchline:</strong> 91</p><p><strong>Agresividad:</strong> 90</p>
+  </div>
+</div>
+
+<!-- MC Arkano -->
+<div class="freestyle-card" data-name="Arkano" data-media="90" data-file="arkano.json" data-img="mc/arkano.avif" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/arkano.avif" alt="Arkano"></div>
+  <div class="mc-name">Arkano</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 89</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 95</p>
+  </div>
+</div>
+
+<!-- MC Zasko Master -->
+<div class="freestyle-card" data-name="Zasko Master" data-media="91" data-file="zasko.json" data-img="mc/zasko.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/zasko.jpg" alt="Zasko Master"></div>
+  <div class="mc-name">Zasko Master</div>
+  <div class="mc-info"><strong>Media:</strong> 91</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 98</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 90</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 89</p>
+  </div>
+</div>
+
+<!-- MC Blon -->
+<div class="freestyle-card" data-name="Blon" data-media="88" data-file="blon.json" data-img="mc/blon.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/blon.jpg" alt="Blon"></div>
+  <div class="mc-name">Blon</div>
+  <div class="mc-info"><strong>Media:</strong> 88</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 89</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Bnet -->
+<div class="freestyle-card" data-name="Bnet" data-media="93" data-file="bnet.json" data-img="mc/bnet.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/bnet.jpg" alt="Bnet"></div>
+  <div class="mc-name">Bnet</div>
+  <div class="mc-info"><strong>Media:</strong> 93</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 97</p>
+    <p><strong>Inteligencia:</strong> 95</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 90</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Sweet Pain -->
+<div class="freestyle-card" data-name="Sweet Pain" data-media="91" data-file="sweetpain.json" data-img="mc/sweetpain.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/sweetpain.jpg" alt="Sweet Pain"></div>
+  <div class="mc-name">Sweet Pain</div>
+  <div class="mc-info"><strong>Media:</strong> 91</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 90</p>
+    <p><strong>Inteligencia:</strong> 92</p><p><strong>Respuesta:</strong> 92</p>
+    <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 90</p>
+  </div>
+</div>
+
+<!-- MC Mnak -->
+<div class="freestyle-card" data-name="Mnak" data-media="88" data-file="mnak.json" data-img="mc/mnak.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/mnak.jpg" alt="Mnak"></div>
+  <div class="mc-name">Mnak</div>
+  <div class="mc-info"><strong>Media:</strong> 88</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 85</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+<!-- MC Alek -->
+<div class="freestyle-card" data-name="Alek" data-media="85" data-file="alek.json" data-img="mc/alek.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/alek.jpg" alt="Alek"></div>
+  <div class="mc-name">Alek</div>
+  <div class="mc-info"><strong>Media:</strong> 85</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇪🇸 España</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 84</p><p><strong>Estructura:</strong> 90</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 83</p>
+    <p><strong>Punchline:</strong> 82</p><p><strong>Agresividad:</strong> 81</p>
+  </div>
+</div>
+
+
+<!-- MC Papo -->
+<div class="freestyle-card" data-name="Papo" data-media="92" data-file="papo.json" data-img="mc/papo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/papo.jpg" alt="Papo"></div>
+  <div class="mc-name">Papo</div>
+  <div class="mc-info"><strong>Media:</strong> 92 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 89</p><p><strong>Estructura:</strong> 92</p>
+    <p><strong>Inteligencia:</strong> 93</p><p><strong>Respuesta:</strong> 89</p>
+    <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 95</p>
+  </div>
+</div>
+
+<!-- MC Larrix -->
+<div class="freestyle-card" data-name="Larrix" data-media="92" data-file="larrix.json" data-img="mc/larrix.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/larrix.jpg" alt="Larrix"></div>
+  <div class="mc-name">Larrix</div>
+  <div class="mc-info"><strong>Media:</strong> 92 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 90</p>
+    <p><strong>Inteligencia:</strong> 92</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 91</p><p><strong>Agresividad:</strong> 95</p>
+  </div>
+</div>
+
+<!-- MC Mecha -->
+<div class="freestyle-card" data-name="Mecha" data-media="92" data-file="mecha.json" data-img="mc/mecha.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/mecha.jpg" alt="Mecha"></div>
+  <div class="mc-name">Mecha</div>
+  <div class="mc-info"><strong>Media:</strong> 92 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 92</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 92</p><p><strong>Agresividad:</strong> 93</p>
+  </div>
+</div>
+
+<!-- MC Stuart -->
+<div class="freestyle-card" data-name="Stuart (Ramiro José Verdoljak)" data-media="90" data-file="stuart.json" data-img="mc/stuart.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/stuart.jpg" alt="Stuart (Ramiro José Verdoljak)"></div>
+  <div class="mc-name">Stuart (Ramiro José Verdoljak)</div>
+  <div class="mc-info"><strong>Media:</strong> 90 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 92</p>
+    <p><strong>Inteligencia:</strong> 92</p><p><strong>Respuesta:</strong> 92</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Valles-T -->
+<div class="freestyle-card" data-name="Valles-T" data-media="90" data-file="valles-t.json" data-img="mc/valles-t.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/valles-t.jpg" alt="Valles-T"></div>
+  <div class="mc-name">Valles-T</div>
+  <div class="mc-info"><strong>Media:</strong> 90 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 COLOMBIA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS COLOMBIA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 91</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 92</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Marithea -->
+<div class="freestyle-card" data-name="Marithea" data-media="90" data-file="maritea.json" data-img="mc/maritea.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/maritea.jpg" alt="Marithea"></div>
+  <div class="mc-name">Marithea</div>
+  <div class="mc-info"><strong>Media:</strong> 90 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 COLOMBIA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS COLOMBIA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 94</p>
+    <p><strong>Inteligencia:</strong> 92</p><p><strong>Respuesta:</strong> 90</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+
+<!-- MC Trueno -->
+<div class="freestyle-card" data-name="Trueno" data-media="91" data-file="trueno.json" data-img="mc/trueno.webp" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/trueno.webp" alt="Trueno"></div>
+  <div class="mc-name">Trueno</div>
+  <div class="mc-info"><strong>Media:</strong> 91 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 97</p><p><strong>Estructura:</strong> 91</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Klan -->
+<div class="freestyle-card" data-name="Klan" data-media="90" data-file="klan.json" data-img="mc/klan.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/klan.jpg" alt="Klan"></div>
+  <div class="mc-name">Klan</div>
+  <div class="mc-info"><strong>Media:</strong> 90 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 95</p>
+  </div>
+</div>
+
+<!-- MC Kodigo -->
+<div class="freestyle-card" data-name="Kodigo" data-media="90" data-file="kodigo.json" data-img="mc/kodigo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/kodigo.jpg" alt="Kodigo"></div>
+  <div class="mc-name">Kodigo</div>
+  <div class="mc-info"><strong>Media:</strong> 90 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 95</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 92</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Letra -->
+<div class="freestyle-card" data-name="Letra" data-media="89" data-file="letra.json" data-img="mc/letra.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/letra.jpg" alt="Letra"></div>
+  <div class="mc-name">Letra</div>
+  <div class="mc-info"><strong>Media:</strong> 89 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇻🇪 VENEZUELA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS VENEZUELA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 89</p><p><strong>Estructura:</strong> 91</p>
+    <p><strong>Inteligencia:</strong> 91</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Éxodo Lirical -->
+<div class="freestyle-card" data-name="Éxodo Lirical" data-media="87" data-file="exodo.json" data-img="mc/exodo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/exodo.jpg" alt="Éxodo Lirical"></div>
+  <div class="mc-name">Éxodo Lirical</div>
+  <div class="mc-info"><strong>Media:</strong> 87 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇩🇴 REPÚBLICA DOMINICANA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS REPÚBLICA DOMINICANA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 95</p><p><strong>Estructura:</strong> 85</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 85</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Replik -->
+<div class="freestyle-card" data-name="Replik" data-media="87" data-file="replik.json" data-img="mc/replik.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/replik.jpg" alt="Replik"></div>
+  <div class="mc-name">Replik</div>
+  <div class="mc-info"><strong>Media:</strong> 87 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC El Menor -->
+<div class="freestyle-card" data-name="El Menor" data-media="92" data-file="elmenor.json" data-img="mc/elmenor.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/el menor.jpg" alt="El Menor"></div>
+  <div class="mc-name">El Menor</div>
+  <div class="mc-info"><strong>Media:</strong> 92 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 95</p>
+    <p><strong>Inteligencia:</strong> 95</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 89</p>
+  </div>
+</div>
+
+
+<!-- MC Rapder -->
+<div class="freestyle-card" data-name="Rapder" data-media="90" data-file="rapder.json" data-img="mc/rapder.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/rapder.jpg" alt="Rapder"></div>
+  <div class="mc-name">Rapder</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 89</p><p><strong>Estructura:</strong> 89</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 92</p><p><strong>Agresividad:</strong> 93</p>
+  </div>
+</div>
+
+<!-- MC RC -->
+<div class="freestyle-card" data-name="RC" data-media="88" data-file="rc.json" data-img="mc/rc.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/rc.jpg" alt="RC"></div>
+  <div class="mc-name">RC</div>
+  <div class="mc-info"><strong>Media:</strong> 88</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 88</p>
+    <p><strong>Inteligencia:</strong> 87</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Lobo Estepario -->
+<div class="freestyle-card" data-name="Lobo Estepario" data-media="88" data-file="lobo.json" data-img="mc/lobo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/lobo.jpg" alt="Lobo Estepario"></div>
+  <div class="mc-name">Lobo Estepario</div>
+  <div class="mc-info"><strong>Media:</strong> 88</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 88</p>
+    <p><strong>Inteligencia:</strong> 87</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Hadrián -->
+<div class="freestyle-card" data-name="Hadrián" data-media="87" data-file="hadrian.json" data-img="mc/hadrian.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/hadrian.jpg" alt="Hadrián"></div>
+  <div class="mc-name">Hadrián</div>
+  <div class="mc-info"><strong>Media:</strong> 87</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 87</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Azuky -->
+<div class="freestyle-card" data-name="Azuky" data-media="86" data-file="azuky.json" data-img="mc/azuky.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/azuky.jpg" alt="Azuky"></div>
+  <div class="mc-name">Azuky</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 87</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Jack Adrenalina -->
+<div class="freestyle-card" data-name="Jack Adrenalina" data-media="86" data-file="jack.json" data-img="mc/jack.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jack.jpg" alt="Jack Adrenalina"></div>
+  <div class="mc-name">Jack Adrenalina</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 86</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 85</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Yoiker -->
+<div class="freestyle-card" data-name="Yoiker" data-media="84" data-file="yoiker.json" data-img="mc/yoiker.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/yoiker.jpg" alt="Yoiker"></div>
+  <div class="mc-name">Yoiker</div>
+  <div class="mc-info"><strong>Media:</strong> 84</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 85</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 85</p>
+    <p><strong>Punchline:</strong> 84</p><p><strong>Agresividad:</strong> 85</p>
+  </div>
+</div>
+
+<!-- MC Skiper -->
+<div class="freestyle-card" data-name="Skiper" data-media="84" data-file="skiper.json" data-img="mc/skiper.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/skiper.jpg" alt="Skiper"></div>
+  <div class="mc-name">Skiper</div>
+  <div class="mc-info"><strong>Media:</strong> 84</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 84</p><p><strong>Estructura:</strong> 83</p>
+    <p><strong>Inteligencia:</strong> 83</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 83</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+<!-- MC Zticma -->
+<div class="freestyle-card" data-name="Zticma" data-media="84" data-file="zticma.json" data-img="mc/zticma.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/zticma.jpg" alt="Zticma"></div>
+  <div class="mc-name">Zticma</div>
+  <div class="mc-info"><strong>Media:</strong> 84</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 85</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 85</p>
+    <p><strong>Punchline:</strong> 84</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+<!-- MC Jaze -->
+<div class="freestyle-card" data-name="Jaze" data-media="92" data-file="jaze.json" data-img="mc/jaze.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jaze.jpg" alt="Jaze"></div>
+  <div class="mc-name">Jaze</div>
+  <div class="mc-info"><strong>Media:</strong> 92</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 95</p><p><strong>Estructura:</strong> 93</p>
+    <p><strong>Inteligencia:</strong> 93</p><p><strong>Respuesta:</strong> 92</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Skill -->
+<div class="freestyle-card" data-name="Skill" data-media="91" data-file="skill.json" data-img="mc/skill.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/skill.jpg" alt="Skill"></div>
+  <div class="mc-name">Skill</div>
+  <div class="mc-info"><strong>Media:</strong> 91</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 88</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 94</p>
+  </div>
+</div>
+
+<!-- MC Nekroos -->
+<div class="freestyle-card" data-name="Nekroos" data-media="90" data-file="nekroos.json" data-img="mc/nekroos.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/nekroos.jpg" alt="Nekroos"></div>
+  <div class="mc-name">Nekroos</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 96</p>
+  </div>
+</div>
+
+<!-- MC Jota -->
+<div class="freestyle-card" data-name="Jota" data-media="90" data-file="jota.json" data-img="mc/jota.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jota.jpg" alt="Jota"></div>
+  <div class="mc-name">Jota</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 89</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Vijay Kesh -->
+<div class="freestyle-card" data-name="Vijay Kesh" data-media="88" data-file="vijay.json" data-img="mc/vijay.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/vijay.jpg" alt="Vijay Kesh"></div>
+  <div class="mc-name">Vijay Kesh</div>
+  <div class="mc-info"><strong>Media:</strong> 88</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Stick -->
+<div class="freestyle-card" data-name="Stick" data-media="87" data-file="stick.json" data-img="mc/strike.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/stick.jpg" alt="Stick"></div>
+  <div class="mc-name">Stick</div>
+  <div class="mc-info"><strong>Media:</strong> 87</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Stike -->
+<div class="freestyle-card" data-name="Stick" data-media="87" data-file="stick.json" data-img="mc/strike.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/stike.jpg" alt="Stick"></div>
+  <div class="mc-name">Stike</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 87</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Litzen -->
+<div class="freestyle-card" data-name="Litzen" data-media="86" data-file="litzen.json" data-img="mc/litzen.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/litzen.jpg" alt="Litzen"></div>
+  <div class="mc-name">Litzen</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 89</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Diego MC -->
+<div class="freestyle-card" data-name="Diego MC" data-media="86" data-file="diego.json" data-img="mc/diego.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/diego.jpg" alt="Diego MC"></div>
+  <div class="mc-name">Diego MC</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 86</p><p><strong>Estructura:</strong> 85</p>
+    <p><strong>Inteligencia:</strong> 86</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 85</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Jair Wong -->
+<div class="freestyle-card" data-name="Jair Wong" data-media="87" data-file="jair.json" data-img="mc/jair.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jair.jpg" alt="Jair Wong"></div>
+  <div class="mc-name">Jair Wong</div>
+  <div class="mc-info"><strong>Media:</strong> 87</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 87</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 87</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+
+<!-- MC Metalingüística -->
+<div class="freestyle-card" data-name="Metalingüística" data-media="89" data-file="meta.json" data-img="mc/meta.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/meta.jpg" alt="Metalingüística"></div>
+  <div class="mc-name">Metalingüística</div>
+  <div class="mc-info"><strong>Media:</strong> 89 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 89</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 89</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 89</p>
+  </div>
+</div>
+
+<!-- MC Acertijo -->
+<div class="freestyle-card" data-name="Acertijo" data-media="87" data-file="acertijo.json" data-img="mc/acertijo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/acertijo.jpg" alt="Acertijo"></div>
+  <div class="mc-name">Acertijo</div>
+  <div class="mc-info"><strong>Media:</strong> 87 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 87</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Jokker -->
+<div class="freestyle-card" data-name="Jokker" data-media="87" data-file="jokker.json" data-img="mc/jokker.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jokker.jpg" alt="Jokker"></div>
+  <div class="mc-name">Jokker</div>
+  <div class="mc-info"><strong>Media:</strong> 87 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 87</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Keiser -->
+<div class="freestyle-card" data-name="Keiser" data-media="86" data-file="kaiser.json" data-img="mc/kaiser.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/kaiser.jpg" alt="Keiser"></div>
+  <div class="mc-name">Keiser</div>
+  <div class="mc-info"><strong>Media:</strong> 86 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 86</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 85</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Blackcode -->
+<div class="freestyle-card" data-name="Blackcode" data-media="90" data-file="blackcode.json" data-img="mc/blackcode.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/blackcode.jpg" alt="Blackcode"></div>
+  <div class="mc-name">Blackcode</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇻🇪 Venezuela</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 90</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 91</p><p><strong>Agresividad:</strong> 93</p>
+  </div>
+</div>
+
+<!-- MC Lokillo Flórez -->
+<div class="freestyle-card" data-name="Lokillo Flórez" data-media="89" data-file="lokillo.json" data-img="mc/lokillo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/lokillo.jpg" alt="Lokillo Flórez"></div>
+  <div class="mc-name">Lokillo Flórez</div>
+  <div class="mc-info"><strong>Media:</strong> 89</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 Colombia</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 96</p><p><strong>Estructura:</strong> 88</p>
+    <p><strong>Inteligencia:</strong> 87</p><p><strong>Respuesta:</strong> 91</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Filósofo -->
+<div class="freestyle-card" data-name="Filósofo" data-media="90" data-file="filosofo.json" data-img="mc/filosofo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/filosofo.jpg" alt="Filósofo"></div>
+  <div class="mc-name">Filósofo</div>
+  <div class="mc-info"><strong>Media:</strong> 90</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 Colombia</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 90</p><p><strong>Estructura:</strong> 92</p>
+    <p><strong>Inteligencia:</strong> 88</p><p><strong>Respuesta:</strong> 90</p>
+    <p><strong>Punchline:</strong> 92</p><p><strong>Agresividad:</strong> 88</p>
+  </div>
+</div>
+
+<!-- MC Carpediem -->
+<div class="freestyle-card" data-name="Carpediem" data-media="89" data-file="carpediem.json" data-img="mc/carpediem.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/carpediem.jpg" alt="Carpediem"></div>
+  <div class="mc-name">Carpediem</div>
+  <div class="mc-info"><strong>Media:</strong> 89</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 Colombia</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 92</p><p><strong>Estructura:</strong> 91</p>
+    <p><strong>Inteligencia:</strong> 90</p><p><strong>Respuesta:</strong> 89</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 87</p>
+  </div>
+</div>
+
+<!-- MC Chang -->
+<div class="freestyle-card" data-name="Chang" data-media="89" data-file="chang.json" data-img="mc/chang.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/chang.jpg" alt="Chang"></div>
+  <div class="mc-name">Chang</div>
+  <div class="mc-info"><strong>Media:</strong> 89</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇻🇪 Venezuela</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 88</p>
+    <p><strong>Inteligencia:</strong> 89</p><p><strong>Respuesta:</strong> 87</p>
+    <p><strong>Punchline:</strong> 90</p><p><strong>Agresividad:</strong> 90</p>
+  </div>
+</div>
+
+<!-- MC Fat N -->
+<div class="freestyle-card" data-name="Fat N" data-media="86" data-file="fatN.json" data-img="mc/fanN.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/fanN.jpg" alt="Fat N"></div>
+  <div class="mc-name">Fat N</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 Colombia</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 85</p>
+  </div>
+</div>
+
+<!-- MC Lancer Lirical -->
+<div class="freestyle-card" data-name="Lancer Lirical" data-media="85" data-file="lancer.json" data-img="mc/lancer.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/lancer.jpg" alt="Lancer Lirical"></div>
+  <div class="mc-name">Lancer Lirical</div>
+  <div class="mc-info"><strong>Media:</strong> 85</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇻🇪 Venezuela</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 89</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 86</p><p><strong>Agresividad:</strong> 83</p>
+  </div>
+</div>
+
+<!-- MC Coloso -->
+<div class="freestyle-card" data-name="Coloso" data-media="86" data-file="coloso.json" data-img="mc/coloso.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/coloso.jpg" alt="Coloso"></div>
+  <div class="mc-name">Coloso</div>
+  <div class="mc-info"><strong>Media:</strong> 86</div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇴 Colombia</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 84</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 84</p><p><strong>Agresividad:</strong> 93</p>
+  </div>
+</div>
+
+<!-- MC Pepe Grillo -->
+<div class="freestyle-card" data-name="Pepe Grillo" data-media="84" data-file="pepe.json" data-img="mc/pepe.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/pepe grillo.jpg" alt="Pepe Grillo"></div>
+  <div class="mc-name">Pepe Grillo</div>
+  <div class="mc-info"><strong>Media:</strong> 84 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 85</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 85</p>
+    <p><strong>Punchline:</strong> 84</p><p><strong>Agresividad:</strong> 85</p>
+  </div>
+</div>
+
+<!-- MC Stigma -->
+<div class="freestyle-card" data-name="Stigma" data-media="86" data-file="stigma.json" data-img="mc/stigma.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/stigma.jpg" alt="Stigma"></div>
+  <div class="mc-name">Stigma</div>
+  <div class="mc-info"><strong>Media:</strong> 86 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 86</p><p><strong>Estructura:</strong> 86</p>
+    <p><strong>Inteligencia:</strong> 85</p><p><strong>Respuesta:</strong> 86</p>
+    <p><strong>Punchline:</strong> 85</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+<!-- MC Drose -->
+<div class="freestyle-card" data-name="Drose" data-media="84" data-file="drose.json" data-img="mc/drose.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/drose.jpg" alt="Drose"></div>
+  <div class="mc-name">Drose</div>
+  <div class="mc-info"><strong>Media:</strong> 84 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 84</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 83</p><p><strong>Respuesta:</strong> 84</p>
+    <p><strong>Punchline:</strong> 83</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+<!-- MC Cobe -->
+<div class="freestyle-card" data-name="Cobe" data-media="84" data-file="cobe.json" data-img="mc/cobe.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/cobe.jpg" alt="Cobe"></div>
+  <div class="mc-name">Cobe</div>
+  <div class="mc-info"><strong>Media:</strong> 84 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 82</p><p><strong>Respuesta:</strong> 82</p>
+    <p><strong>Punchline:</strong> 82</p><p><strong>Agresividad:</strong> 83</p>
+  </div>
+</div>
+
+<!-- MC Dani Ribba -->
+<div class="freestyle-card" data-name="Dani Ribba" data-media="84" data-file="dani.json" data-img="mc/dani.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/dani.jpg" alt="Dani Ribba"></div>
+  <div class="mc-name">Dani Ribba</div>
+  <div class="mc-info"><strong>Media:</strong> 84 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 87</p>
+    <p><strong>Inteligencia:</strong> 82</p><p><strong>Respuesta:</strong> 82</p>
+    <p><strong>Punchline:</strong> 82</p><p><strong>Agresividad:</strong> 83</p>
+  </div>
+</div>
+
+<!-- MC Ritmodelia -->
+<div class="freestyle-card" data-name="Ritmodelia" data-media="84" data-file="ritmo.json" data-img="mc/ritmo.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/ritmo.jpg" alt="Ritmodelia"></div>
+  <div class="mc-name">Ritmodelia</div>
+  <div class="mc-info"><strong>Media:</strong> 84 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 88</p><p><strong>Estructura:</strong> 83</p>
+    <p><strong>Inteligencia:</strong> 83</p><p><strong>Respuesta:</strong> 83</p>
+    <p><strong>Punchline:</strong> 83</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+
+
+  <!-- EXE -->
+  <div class="freestyle-card" data-name="Exe" data-media="84" data-file="exe.json" data-img="img/exe.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/exe.jpg" alt="Exe"></div>
+    <div class="mc-name">Exe</div>
+    <div class="mc-info"><strong>Media:</strong> 84 </div>
+    <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 84</p>
+      <p><strong>Inteligencia:</strong> 82</p><p><strong>Respuesta:</strong> 82</p>
+      <p><strong>Punchline:</strong> 82</p><p><strong>Agresividad:</strong> 83</p>
+    </div>
+  </div>
+
+  <!-- FACU HDR -->
+  <div class="freestyle-card" data-name="Facu HDR" data-media="83" data-file="facuhdr.json" data-img="img/facuhdr.jpg" onclick="selectCard(this)">
+    <div class="mc-photo"><img src="img/facu hdr.jpg" alt="Facu HDR"></div>
+    <div class="mc-name">Facu HDR</div>
+    <div class="mc-info"><strong>Media:</strong> 83 </div>
+    <div class="mc-info"><strong>Pais:</strong> 🇦🇷 ARGENTINA</div>
+    <div class="mc-info"><strong>FMS:</strong> FMS ARGENTINA</div>
+    <div class="mc-stats">
+      <p><strong>Flow:</strong> 83</p><p><strong>Estructura:</strong> 78</p>
+      <p><strong>Inteligencia:</strong> 82</p><p><strong>Respuesta:</strong> 84</p>
+      <p><strong>Punchline:</strong> 83</p><p><strong>Agresividad:</strong> 86</p>
+    </div>
+  </div>
+
+  <!-- MC Jony Beltrán -->
+<div class="freestyle-card" data-name="Jony Beltrán" data-media="82" data-file="jony.json" data-img="mc/jony.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/jony.jpg" alt="Jony Beltrán"></div>
+  <div class="mc-name">Jony Beltrán</div>
+  <div class="mc-info"><strong>Media:</strong> 82 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 83</p><p><strong>Estructura:</strong> 82</p>
+    <p><strong>Inteligencia:</strong> 80</p><p><strong>Respuesta:</strong> 81</p>
+    <p><strong>Punchline:</strong> 82</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+<!-- MC Zaki -->
+<div class="freestyle-card" data-name="Zaki" data-media="82" data-file="zaki.json" data-img="mc/zaki.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/zaki.jpg" alt="Zaki"></div>
+  <div class="mc-name">Zaki</div>
+  <div class="mc-info"><strong>Media:</strong> 82 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 84</p><p><strong>Estructura:</strong> 83</p>
+    <p><strong>Inteligencia:</strong> 82</p><p><strong>Respuesta:</strong> 82</p>
+    <p><strong>Punchline:</strong> 83</p><p><strong>Agresividad:</strong> 81</p>
+  </div>
+</div>
+
+<!-- MC Ghetto -->
+<div class="freestyle-card" data-name="Ghetto" data-media="82" data-file="ghetto.json" data-img="mc/ghetto.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/ghetto.jpg" alt="Ghetto"></div>
+  <div class="mc-name">Ghetto</div>
+  <div class="mc-info"><strong>Media:</strong> 82 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🌎</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 83</p><p><strong>Estructura:</strong> 82</p>
+    <p><strong>Inteligencia:</strong> 81</p><p><strong>Respuesta:</strong> 82</p>
+    <p><strong>Punchline:</strong> 80</p><p><strong>Agresividad:</strong> 84</p>
+  </div>
+</div>
+
+<!-- MC Nitro -->
+<div class="freestyle-card" data-name="Nitro" data-media="82" data-file="nitro.json" data-img="mc/nitro.jpg" onclick="selectCard(this)">
+  <div class="mc-photo"><img src="img/nitro.jpg" alt="Nitro"></div>
+  <div class="mc-name">Nitro</div>
+  <div class="mc-info"><strong>Media:</strong> 87 </div>
+  <div class="mc-info"><strong>Pais:</strong> 🇨🇱 CHILE</div>
+  <div class="mc-info"><strong>FMS:</strong> FMS CHILE</div>
+  <div class="mc-stats">
+    <p><strong>Flow:</strong> 91</p><p><strong>Estructura:</strong> 84</p>
+    <p><strong>Inteligencia:</strong> 84</p><p><strong>Respuesta:</strong> 88</p>
+    <p><strong>Punchline:</strong> 88</p><p><strong>Agresividad:</strong> 86</p>
+  </div>
+</div>
+
+
+</div> <!-- /container -->
+
+<div class="controls">
+  <div class="selection-summary" id="selectionSummary">
+    <div><strong>Jugador:</strong> <span id="selPlayer">—</span></div>
+    <div><strong>Rival:</strong> <span id="selRival">—</span></div>
+    <div class="hint">Primero clic en el freestyler que será <strong>Jugador</strong>, luego en el Rival. Para cambiar uno, clickealo de nuevo o selecciona otro.</div>
+    <div style="margin-top:8px"><strong>Modo activo:</strong> <span id="activeMode" style="color:#ffd24d">Simular</span></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+    <div>
+      <button class="btn" id="startBtn" onclick="startBattle()" disabled>Empezar Batalla</button>
+      <button class="btn secondary" onclick="resetSelection()">Reiniciar selección</button>
+    </div>
+    <div style="font-size:0.9rem;color:#9b9b9b;margin-top:6px">
+      Al presionar <strong>Empezar Batalla</strong> irás a <em>batalla.html</em> (Simular) o a <em>jugar.html</em> (Jugar) según el modo seleccionado.
+    </div>
+  </div>
+</div>
+
+<footer>
+  Proyecto Liga Flow — Demo - Selección de Freestylers
+</footer>
+
+<script>
+/* Estado local */
+let player = null;
+let rival = null;
+let mode = 'simular'; // simular | jugar
+
+/* Helpers DOM */
+function $(id){return document.getElementById(id)}
+function updateStartButton(){
+  const btn = $('startBtn');
+  btn.disabled = !(player && rival);
+}
+
+function setMode(m){
+  mode = m === 'jugar' ? 'jugar' : 'simular';
+  // visual toggle
+  $('modeSimBtn').classList.toggle('active', mode === 'simular');
+  $('modePlayBtn').classList.toggle('active', mode === 'jugar');
+  $('activeMode').textContent = mode === 'simular' ? 'Simular' : 'Jugar';
+  // store as preference
+  localStorage.setItem('lf_mode', mode);
+}
+
+/* Selección de tarjetas */
+function selectCard(cardEl){
+  const name = cardEl.dataset.name;
+  // si no hay jugador -> asignar jugador
+  if(!player){
+    player = { name, file: cardEl.dataset.file || name.toLowerCase() + '.json', img: cardEl.dataset.img || '' };
+    cardEl.classList.add('selected-player');
+    $('selPlayer').textContent = player.name;
+  }
+  // si ya hay jugador pero no rival y es distinto -> asignar rival
+  else if(!rival && player.name !== name){
+    rival = { name, file: cardEl.dataset.file || name.toLowerCase() + '.json', img: cardEl.dataset.img || '' };
+    cardEl.classList.add('selected-rival');
+    $('selRival').textContent = rival.name;
+  }
+  // si clickeás el jugador seleccionado -> deseleccionar (posible cambiar)
+  else if(player && player.name === name){
+    cardEl.classList.remove('selected-player');
+    player = null;
+    $('selPlayer').textContent = '—';
+  }
+  // si clickeás el rival seleccionado -> deseleccionar
+  else if(rival && rival.name === name){
+    cardEl.classList.remove('selected-rival');
+    rival = null;
+    $('selRival').textContent = '—';
+  }
+  // si ya había jugador y rival y clickeás otro distinto -> reemplaza rival por el nuevo
+  else if(player && rival && player.name !== name && rival.name !== name){
+    // desmarca el anterior rival visual
+    const prev = [...document.querySelectorAll('.freestyle-card')].find(c => c.dataset.name === rival.name);
+    if(prev) prev.classList.remove('selected-rival');
+    rival = { name, file: cardEl.dataset.file || name.toLowerCase() + '.json', img: cardEl.dataset.img || '' };
+    cardEl.classList.add('selected-rival');
+    $('selRival').textContent = rival.name;
+  }
+  updateStartButton();
+}
+
+/* Reiniciar selección */
+function resetSelection(){
+  player = null; rival = null;
+  $('selPlayer').textContent = '—';
+  $('selRival').textContent = '—';
+  document.querySelectorAll('.freestyle-card').forEach(c => c.classList.remove('selected-player','selected-rival'));
+  updateStartButton();
+}
+
+/* Empezar batalla: guarda en localStorage y redirige según modo */
+function startBattle(){
+  if(!player || !rival) return alert('Seleccioná primero jugador y rival (no pueden ser iguales).');
+  // guardo objetos completos para que batalla.html los use
+  localStorage.setItem('lf_player', JSON.stringify(player));
+  localStorage.setItem('lf_rival', JSON.stringify(rival));
+  localStorage.setItem('lf_mode', mode);
+  // redirigir
+  if(mode === 'simular'){
+    window.location.href = 'batalla.html';
+  } else {
+    // 'jugar' (si no tenés jugar.html aún, créala o apunta a donde quieras)
+    window.location.href = 'jugar.html';
+  }
+}
+
+/* Inicialización: leer modo guardado si existe */
+(function init(){
+  const saved = localStorage.getItem('lf_mode');
+  if(saved) setMode(saved);
+  else setMode('simular');
+  updateStartButton();
+})();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,338 @@
+/* ============================================================
+   CREAR FREESTYLER — ESTILO FIFA 25
+   Compatible 100% con crear.html
+   ============================================================ */
+
+/* --- FUENTE GLOBAL --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --bg-dark: #0b0f1a;
+  --bg-card: #111218;
+  --text-light: #ffffff;
+  --text-muted: #9aa4b9;
+  --accent: #00eaff;
+  --accent-strong: #00c8ff;
+  --radius: 14px;
+  --radius-big: 22px;
+}
+
+/* ============================================================
+   RESET
+============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.crear-body {
+  background: var(--bg-dark);
+  font-family: "Inter", sans-serif;
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   BACKGROUND FIFA
+============================================================ */
+.bg-image {
+  position: fixed;
+  inset: 0;
+  background: url("img/stadium.jpg") center/cover no-repeat;
+  filter: brightness(0.25) contrast(1.2);
+  z-index: -3;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 60%, rgba(0, 255, 255, 0.18), transparent 55%),
+              linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.92));
+  z-index: -2;
+}
+
+/* ============================================================
+   HEADER FIFA
+============================================================ */
+.topbar {
+  width: 100%;
+  padding: 20px 0;
+  background: rgba(10, 14, 25, 0.65);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.topbar-inner {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  width: 55px;
+}
+
+.title {
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.back-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ============================================================
+   MAIN GRID (FORM + PREVIEW)
+============================================================ */
+.crear-grid {
+  max-width: 1450px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 35px;
+  padding: 0 25px 50px;
+}
+
+/* ============================================================
+   FORM PANEL
+============================================================ */
+.form-panel {
+  background: rgba(12,16,24,0.75);
+  padding: 25px;
+  border-radius: var(--radius-big);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.1);
+}
+
+.form-block {
+  margin-bottom: 28px;
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px rgba(255,255,255,0.04);
+}
+
+.form-block h2 {
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: #0d0f16;
+  border: 1px solid #2a2e3d;
+  color: white;
+  font-size: 0.95rem;
+}
+
+textarea {
+  height: 90px;
+  resize: none;
+}
+
+/* ============================================================
+   STATS GRID
+============================================================ */
+.stats-block h2 { margin-bottom: 18px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.statInput {
+  margin-top: 4px;
+}
+
+.restantes {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   SKILLS (SELECCIÓN ÚNICA)
+============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.skill-tile {
+  background: #171b23;
+  padding: 12px;
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: 0.2s;
+}
+
+.skill-tile:hover {
+  background: #222833;
+}
+
+.skill-tile.selected {
+  background: #10252e;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,255,255,0.28);
+}
+
+.skill-tile.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BOTONES
+============================================================ */
+.btn-big {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-big);
+  color: black;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-big:hover {
+  background: var(--accent-strong);
+}
+
+.btn-cancel {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: var(--radius-big);
+  cursor: pointer;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  margin-top: 6px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ============================================================
+   PREVIEW PANEL (TARJETA FIFA)
+============================================================ */
+.preview-panel {
+  background: rgba(12,16,24,0.75);
+  padding: 25px;
+  border-radius: var(--radius-big);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.12);
+}
+
+.preview-card {
+  text-align: center;
+}
+
+.preview-banner {
+  height: 90px;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--accent), #0066ff);
+}
+
+.preview-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  margin-bottom: 12px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.25);
+}
+
+.preview-name {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.preview-pais {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.preview-media {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent);
+  margin: 10px 0;
+}
+
+.preview-stats {
+  text-align: left;
+  margin: 18px auto;
+  width: 70%;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.preview-stats li {
+  margin: 6px 0;
+}
+
+.preview-skills h3 {
+  margin-bottom: 6px;
+}
+
+#previewSkills {
+  list-style: none;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1050px) {
+  .crear-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-stats { width: 90%; }
+}

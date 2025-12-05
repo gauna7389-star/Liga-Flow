@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modo Carrera — Inicio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <style>
+    body { background: #0d0d0f; margin: 0; font-family: Poppins, sans-serif; color: white; }
+    .career-wrapper { display: flex; padding: 40px; gap: 40px; }
+    .left-panel { width: 360px; background: #111218; padding: 25px; border-radius: 14px; box-shadow: 0 0 20px rgba(255,255,255,0.05); }
+    .avatar-box { text-align: center; }
+    .avatar-box img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 4px solid #00b2ff; }
+    .name { font-size: 32px; margin: 15px 0 5px; }
+    .country { opacity: 0.7; margin-bottom: 15px; font-size: 17px; }
+    .media-number { font-size: 60px; font-weight: 800; text-align: center; color: #00d7ff; letter-spacing: -2px; margin-top: 5px; }
+    .stats-grid { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stats-grid .stat { background: #1b1d25; padding: 10px; border-radius: 10px; text-align: center; }
+    .right-panel { flex: 1; }
+    .panel-title { font-size: 35px; margin-bottom: 15px; font-weight: 700; }
+    .menu-buttons { margin-top: 25px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+    .menu-btn { padding: 25px; font-size: 18px; border: none; border-radius: 16px; cursor: pointer; font-weight: 600; background: #181a22; color: white; transition: 0.15s; }
+    .menu-btn:hover { background: #242732; transform: translateY(-3px); }
+    .season-box { margin-top: 40px; background: #111218; padding: 25px; border-radius: 14px; }
+    .season-title { font-size: 26px; margin-bottom: 10px; }
+    .bio-box { margin-top: 30px; background: #111218; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.5; opacity: 0.85; }
+    .extra-info { margin-top: 10px; font-size: 14px; opacity: 0.8; }
+    .skills-list { margin-top: 10px; }
+    .skills-list li { list-style: none; background: #1b1d25; padding: 5px 10px; margin-bottom: 5px; border-radius: 8px; display: inline-block; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <div class="career-wrapper">
+
+    <!-- PANEL IZQUIERDO: INFO DEL FREESTYLER -->
+    <aside class="left-panel">
+      <div class="avatar-box">
+        <img id="cAvatar" src="img/default.png" alt="Avatar" />
+        <div class="media-number" id="cMedia">—</div>
+
+        <h2 class="name" id="cName">Nombre</h2>
+        <p class="country" id="cCountry">País</p>
+
+        <!-- NUEVOS CAMPOS -->
+        <p class="extra-info" id="cEdad">Edad: —</p>
+        <p class="extra-info" id="cCrew">Crew: —</p>
+        <p class="extra-info" id="cEstiloSec">Estilo secundario: —</p>
+
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">Flow<br><span id="stFlow">—</span></div>
+        <div class="stat">Punchline<br><span id="stPunch">—</span></div>
+        <div class="stat">Estructura<br><span id="stEstru">—</span></div>
+        <div class="stat">Respuesta<br><span id="stResp">—</span></div>
+        <div class="stat">Inteligencia<br><span id="stIntel">—</span></div>
+        <div class="stat">Agresividad<br><span id="stAgres">—</span></div>
+        <div class="stat">Carisma<br><span id="stCarisma">—</span></div>
+      </div>
+
+      <div class="skills-list">
+        <h3>Skills</h3>
+        <ul id="cSkills"></ul>
+      </div>
+
+    </aside>
+
+    <!-- PANEL DERECHO: ACCIONES -->
+    <section class="right-panel">
+
+      <h1 class="panel-title">Modo Carrera — Tu Freestyler</h1>
+
+      <div class="menu-buttons">
+        <button class="menu-btn" id="btnEmpezarTemporada">➤ Empezar temporada</button>
+        <button class="menu-btn" id="btnEntrenar">🏋️ Entrenamientos</button>
+        <button class="menu-btn" id="btnPerfil">📄 Perfil y estadísticas</button>
+        <button class="menu-btn" id="btnAjustes">⚙️ Ajustes</button>
+        <button class="menu-btn" id="btnGuardar">💾 Guardar partida</button>
+        <button class="menu-btn" id="btnSalir">⛔ Salir al menú</button>
+      </div>
+
+      <div class="season-box">
+        <h2 class="season-title">📅 TEMPORADA ACTUAL</h2>
+        <p>Nivel: <strong id="cLevel">1</strong></p>
+        <p>Experiencia: <strong id="cXp">0</strong> / <strong id="cXpNext">100</strong></p>
+      </div>
+
+      <div class="bio-box" id="cBio">
+        Este es tu freestyler. A medida que avances en tu carrera, tus estadísticas
+        subirán, ganarás habilidades, rasgos y podrás enfrentarte a rivales cada vez
+        más fuertes.
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="careerStart.js"></script>
+</body>
+</html>

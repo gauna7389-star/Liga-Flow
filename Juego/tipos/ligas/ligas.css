@@ -1,0 +1,156 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    background-color: #1c1c1c;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #ffcc00;
+    font-size: 3rem;
+    text-shadow: 2px 2px 5px #000;
+}
+
+header p {
+    color: #ccc;
+    font-size: 1.2rem;
+}
+
+/* ===== MENU ===== */
+.menu-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.menu-card {
+    background: #222;
+    border: 2px solid #ff0000;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    width: 180px;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,0,0,0.5);
+    border-color: #ff5555;
+}
+
+.menu-card .mode-desc {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+/* ===== SECCIÓN DE MCs ===== */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #ff0000;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px #000;
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 4px;
+    background: #ff0000;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+.freestyle-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    width: 90%;
+    margin-bottom: 50px;
+}
+
+/* ===== TARJETA MC ===== */
+.mc-card {
+    background: linear-gradient(145deg, #222, #333);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.mc-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(255,0,0,0.5);
+}
+
+.mc-photo {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.mc-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-bottom: 3px solid #ffcc00;
+}
+
+.mc-card h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 10px 0;
+    background: #333;
+    color: #ffcc00;
+    text-shadow: 1px 1px 3px #000;
+}
+
+.mc-stats {
+    padding: 10px 15px;
+    background: #444;
+}
+
+.mc-stats p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+.mc-stats strong {
+    color: #00ff00;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #ffcc00;
+    margin: 10px 0;
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batalla - Liga Flow</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0d0d0d;
+      color: #eee;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4d4d;
+      margin-bottom: 10px;
+    }
+
+    .round-title {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      color: #ffcc00;
+    }
+
+    .battle-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .mc-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .mc {
+      width: 45%;
+      text-align: center;
+    }
+
+    .mc img {
+      width: 100%;
+      max-width: 180px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .compases {
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      min-height: 180px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .compas {
+      margin-bottom: 14px;
+      padding: 10px;
+      border-left: 4px solid #ff4d4d;
+      background: #2a2a2a;
+      border-radius: 6px;
+      white-space: pre-line;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #ff4d4d;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ff1f1f;
+    }
+
+    #scoreboard {
+      margin-top: 30px;
+      padding: 20px;
+      background: #141414;
+      border-radius: 10px;
+      display: none;
+    }
+
+    #winner {
+      font-size: 1.8rem;
+      margin-top: 10px;
+      color: #00c48c;
+    }
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    background: url("img/fondo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    overflow-x: hidden; /* solo oculta el scroll horizontal */
+    overflow-y: auto;   /* permite desplazarse hacia abajo */
+}
+
+/* Oscurecer un poco el fondo para que los elementos se vean mejor */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>🔥 Batalla en Curso 🔥</h1>
+  <p id="battlePhase">Presiona "Iniciar Minutos Libres" para comenzar</p>
+
+  <div class="battle-container">
+    <div class="mc-section">
+      <div class="mc" id="player-section">
+        <img id="player-img" src="" alt="Jugador">
+        <h2 id="player-name"></h2>
+      </div>
+      <div class="mc" id="rival-section">
+        <img id="rival-img" src="" alt="Rival">
+        <h2 id="rival-name"></h2>
+      </div>
+    </div>
+
+    <!-- Zona de compases -->
+    <div class="compases" id="compases">
+      <p>Los compases aparecerán aquí...</p>
+    </div>
+
+    <!-- Botones de control -->
+    <div class="controls">
+      <button id="startMinutosBtn">🎤 Iniciar Minutos Libres</button>
+      <button id="start4x4Btn" style="display:none">⚔️ Iniciar 4x4</button>
+      <button id="showResultsBtn" style="display:none">📊 Mostrar Resultado Final</button>
+    </div>
+
+    <!-- Marcador final -->
+    <div id="scoreboard">
+      <h2>📊 Puntuación Final</h2>
+      <p id="minuto-score"></p>
+      <p id="cuatro-score"></p>
+      <h3 id="winner"></h3>
+    </div>
+  </div>
+
+  <script src="prueba.js"></script>
+</body>
+</html>

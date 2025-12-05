@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegir Freestyler — Modo Carrera</title>
+
+  <link rel="stylesheet" href="freestyle.css">
+
+  <style>
+    /* --- FUENTE --- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b0f1a;
+      font-family: "Inter", sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 18px 28px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .back-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* --- GRID DE CARTAS --- */
+    .cards-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 26px;
+      padding: 0 20px;
+    }
+
+    /* --- CARTA FIFA --- */
+    .card {
+      background: linear-gradient(180deg, #1f2a44 0%, #111827 100%);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 15px rgba(0,255,255,0.15);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 25px rgba(0,255,255,0.4);
+      border-color: cyan;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .media {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: cyan;
+      margin-bottom: 6px;
+    }
+
+    .stats {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      line-height: 1.4rem;
+    }
+    .card img {
+  width: 100%;
+  height: 220px;            /* 🔥 tamaño fijo (todas iguales) */
+  object-fit: cover;        /* 🔥 recorta proporcionalmente */
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 2px solid rgba(0,255,255,0.3);
+  box-shadow: 0 0 10px rgba(0,255,255,0.25);
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Elegí tu Freestyler Real</h1>
+  <button class="back-btn" onclick="window.location.href='carrera.html'">Volver</button>
+</header>
+
+<!-- CONTENEDOR DE CARTAS -->
+<main>
+  <div id="cardsContainer" class="cards-container">
+    <!-- Las cartas se cargan por JS automáticamente -->
+  </div>
+</main>
+
+<script src="freestyle.js"></script>
+
+</body>
+</html>

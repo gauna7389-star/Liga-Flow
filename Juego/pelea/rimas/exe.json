@@ -1,0 +1,31 @@
+{
+  "nombre": "Exe",
+  "flow": 91,
+  "estructura": 84,
+  "inteligencia": 82,
+  "respuesta": 82,
+  "punchline": 82,
+  "agresividad": 83,
+  "compases": [
+    {"lineas": ["Llego con el ritmo, suave y calculado", "Mis palabras fluyen, el público atrapado", "Cada línea conecta, nunca desfasado", "En cada compás mi talento demostrado"]},
+    {"lineas": ["Fluyo como río, no hay quien me detenga", "Mis barras impactan, la rima se encomienda", "Juego con las sílabas, la métrica se enmienda", "Mi freestyle es arte, nadie lo refrena"]},
+    {"lineas": ["Con el mic en mano, domino el escenario", "Mis compases son fuertes, no hay adversario", "Cada golpe de flow es un acto legendario", "Mis líneas son fuego, el público es mi calvario"]},
+    {"lineas": ["La rima me guía, el beat me acompaña", "Mis frases son rápidas, cada barra se baña", "De ingenio y flow, mi estilo se adueña", "En el freestyle nadie me empaña"]},
+    {"lineas": ["Cada punchline mío corta como filo", "Mis dobles sentidos confunden al hilo", "Juego con palabras, destaco con estilo", "El público lo siente, siempre en el sigilo"]},
+    {"lineas": ["No hay compás flojo, cada línea encaja", "Mi flow es perfecto, la métrica no falla", "Rimo con precisión, nadie me desbanca", "El freestyle es mío, la victoria se destaca"]},
+    {"lineas": ["Mis versos se enlazan como piezas de ajedrez", "Cada palabra calculada, nunca es un revés", "Fluyo con ingenio, nadie me hace un desliz", "En la batalla mi nombre siempre lo aprendéis"]},
+    {"lineas": ["La rima es mi espada, el beat es mi escudo", "Cada compás que tiro lo hago profundo", "Mis dobles sentidos confunden y desnudo", "El público aplaude, todo el mundo a mi mundo"]},
+    {"lineas": ["Mi flow es un río que nunca se detiene", "Mis líneas impactan, nadie las contiene", "Juego con el tiempo, el ritmo sostiene", "En cada compás la multitud me mantiene"]},
+    {"lineas": ["Cada barra es fuego, cada golpe es certero", "Mis palabras vuelan, el rival queda entero", "El compás es mi reino, mi talento sincero", "El freestyle me respeta, siempre verdadero"]},
+    {"lineas": ["Rimo con ingenio, nunca pierdo el hilo", "Mi flow es un puente, el público es mi estilo", "Las métricas me siguen, no hay obstáculo", "Cada compás mío es un golpe práctico"]},
+    {"lineas": ["Mi mente trabaja, las rimas se conectan", "Cada línea brilla, mis versos se detectan", "Fluyo en la tarima, mis barras proyectan", "El público vibra, mis compases afectan"]},
+    {"lineas": ["Cada palabra encaja como pieza exacta", "Mis versos son puzles que nadie desata", "El flow me acompaña, la métrica me trata", "El rival queda atrás, mi estilo desata"]},
+    {"lineas": ["Conecto compases, fluidez sin medida", "Mis líneas son precisas, siempre bien construida", "El freestyle es arte, mi rima es elegida", "En cada minuto mi presencia es sentida"]},
+    {"lineas": ["El beat me guía, la palabra me sigue", "Cada barra impacta, nadie se me enfrente", "Mi flow es fuerte, la rima me persigue", "El público vibra, mi estilo es excelente"]},
+    {"lineas": ["Mis compases son flechas que alcanzan el centro", "Cada línea un impacto, cada rima un evento", "Fluyo con ingenio, mi talento es intenso", "En el freestyle siempre dejo mi aliento"]},
+    {"lineas": ["El ritmo me mueve, la rima me inspira", "Cada compás que tiro la multitud admira", "Juego con las palabras, la métrica conspira", "Mis versos son fuego que nunca se retira"]},
+    {"lineas": ["Cada línea conecta, el flow es constante", "Mi estilo impacta, mi rima es elegante", "El público responde, la vibra es excitante", "En cada compás mi talento es dominante"]},
+    {"lineas": ["Mi punchline es punzante, mi flow es veloz", "Cada verso golpea, cada línea feroz", "La métrica me sigue, nadie hace mi voz", "El freestyle es mío, no hay quien me atroz"]},
+    {"lineas": ["Fluyo en la tarima, mi estilo es infinito", "Mis compases se enlazan, el público lo grita", "Cada línea es arte, cada barra un hito", "En el freestyle siempre dejo mi mito"]}
+  ]
+}
