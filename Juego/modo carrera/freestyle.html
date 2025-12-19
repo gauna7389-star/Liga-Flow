@@ -110,6 +110,44 @@
   border: 2px solid rgba(0,255,255,0.3);
   box-shadow: 0 0 10px rgba(0,255,255,0.25);
 }
+.card {
+    background: linear-gradient(180deg, #1f2a44 0%, #111827 100%);
+    border-radius: 18px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 15px rgba(0,255,255,0.15);
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 2px solid rgba(0,255,255,0.3);
+}
+
+.stats {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* apila los stats verticalmente */
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.stat-item {
+    background: rgba(255,255,255,0.05);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: left;
+}
 
   </style>
 </head>
@@ -125,8 +163,12 @@
 <main>
   <div id="cardsContainer" class="cards-container">
     <!-- Las cartas se cargan por JS automáticamente -->
+     
   </div>
 </main>
+
+
+
 
 <script src="freestyle.js"></script>
 

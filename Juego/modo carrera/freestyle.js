@@ -1,198 +1,85 @@
 /* ============================================================
-   FREESTYLE.JS — Selección de Freestyler Real
+   FREESTYLE.JS — Selección de Freestyler Real desde JSON
    Profesional, estilo FIFA, compatible con Modo Carrera
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // -----------------------------------------------------------
-    // 1) Lista de freestylers reales (puedes editar o agregar más)
-    // -----------------------------------------------------------
+    const cardsContainer = document.getElementById("cardsContainer");
 
-    const freestylers = [
-        {
-            nombre: "Wos",
-            avatar: "img/wos.jpg",
-            media: 95,
-            stats: {
-                flow: 97,
-                punchline: 95,
-                tecnica: 92,
-                respuesta: 94,
-                inteligencia: 96
-            },
-            logros: [
-                "Campeón FMS Argentina",
-                "Campeón Red Bull Argentina",
-                "Subcampeón Red Bull Internacional"
-            ]
-        },
-        {
-            nombre: "Acru",
-            avatar: "img/acru.jpeg",
-            media: 88,
-            stats: {
-                flow: 95,
-                punchline: 84,
-                tecnica: 90,
-                respuesta: 88,
-                inteligencia: 86
-            },
-            logros: [
-                "Multiple ganador de competencias underground",
-                "Máximo referente del freestyle técnico en Argentina"
-            ]
-        },
-        {
-            nombre: "Dtoke",
-            avatar: "img/dtoke.jpg",
-            media: 90,
-            stats: {
-                flow: 88,
-                punchline: 96,
-                tecnica: 86,
-                respuesta: 94,
-                inteligencia: 89
-            },
-            logros: [
-                "Bicampeón Red Bull Argentina",
-                "Campeón Red Bull Internacional 2013"
-            ]
-        },
-        {
-            nombre: "Mecha",
-            avatar: "img/mecha.jpg",
-            media: 89,
-            stats: {
-                flow: 87,
-                punchline: 91,
-                tecnica: 90,
-                respuesta: 92,
-                inteligencia: 86
-            },
-            logros: [
-                "Top FMS Argentina",
-                "Representante internacional en FMS"
-            ]
-        },
-        {
-            nombre: "Tata",
-            avatar: "img/tata.jpeg",
-            media: 86,
-            stats: {
-                flow: 84,
-                punchline: 87,
-                tecnica: 88,
-                respuesta: 89,
-                inteligencia: 84
-            },
-            logros: [
-                "Campeón Red Bull Argentina 2012",
-                "Pionero del freestyle competitivo"
-            ]
-        },
-        {
-            nombre: "Larrix",
-            avatar: "img/larrix.jpg",
-            media: 92,
-            stats: {
-                flow: 92,
-                punchline: 91,
-                tecnica: 89,
-                respuesta: 94,
-                inteligencia: 95
-            },
-            logros: [
-                "Top FMS Argentina",
-                "Revelación del freestyle argentino"
-            ]
-        },
-        {
-            nombre: "Chuty",
-            avatar: "img/chuty.jpg",
-            media: 98,
-            stats: {
-                flow: 96,
-                punchline: 99,
-                tecnica: 98,
-                respuesta: 98,
-                inteligencia: 97
-            },
-            logros: [
-                "Tricampeón FMS España",
-                "Múltiples títulos internacionales",
-                "Considerado mejor competidor de la historia"
-            ]
-        },
-        {
-            nombre: "Gazir",
-            avatar: "img/gazir.jpg",
-            media: 96,
-            stats: {
-                flow: 95,
-                punchline: 100,
-                tecnica: 96,
-                respuesta: 94,
-                inteligencia: 93
-            },
-            logros: [
-                "Campeón Red Bull Internacional 2021",
-                "Campeón FMS España",
-                "Récords de puntuación histórica"
-            ]
-        }
+    // Lista de archivos JSON de los freestylers
+    const freestylerFiles = [
+        "eleccion/gazir.json",
+        // "eleccion/emino.json",
+        // Agregá más JSON aquí
     ];
 
-    // -----------------------------------------------------------
-    // 2) Generar cartas dinámicamente
-    // -----------------------------------------------------------
+    // Función para calcular media
+    function calcularMedia(stats) {
+        const arr = [
+            stats.flow, stats.punchline, stats.estructura,
+            stats.respuesta, stats.inteligencia, stats.agresividad
+        ];
+        let suma = 0, cont = 0;
+        arr.forEach(v => { if(!isNaN(v)) { suma += v; cont++; } });
+        return cont > 0 ? Math.round(suma / cont) : 0;
+    }
 
-    const container = document.getElementById("cardsContainer");
-
-    freestylers.forEach((fs, index) => {
+    // Función para crear la carta en el DOM
+    function crearCarta(f) {
         const card = document.createElement("div");
-        card.className = "card";
-        card.setAttribute("data-index", index);
+        card.classList.add("card");
 
         card.innerHTML = `
-            <img src="${fs.avatar}" alt="${fs.nombre}">
-            <div class="name">${fs.nombre}</div>
-            <div class="media">${fs.media}</div>
+            <img src="${f.avatar || 'img/default.png'}" alt="${f.nombre}">
+            <div class="name">${f.nombre}</div>
+            <div class="media">Media: ${calcularMedia(f.stats)}</div>
             <div class="stats">
-                Flow: ${fs.stats.flow}<br>
-                Punchline: ${fs.stats.punchline}<br>
-                Técnica: ${fs.stats.tecnica}<br>
-                Respuesta: ${fs.stats.respuesta}<br>
-                Inteligencia: ${fs.stats.inteligencia}
+                Flow: ${f.stats.flow} | Punchline: ${f.stats.punchline} | Estructura: ${f.stats.estructura} | Respuesta: ${f.stats.respuesta} | Inteligencia: ${f.stats.inteligencia} | Agresividad: ${f.stats.agresividad}
             </div>
         `;
 
-        // Al hacer clic → guardar freestyler seleccionado
-        card.addEventListener("click", () => selectFreestyler(index));
+        // Al hacer clic, guardamos el JSON completo en localStorage y redirigimos
+        card.addEventListener("click", () => {
+            localStorage.setItem("freestylerSeleccionado", JSON.stringify(f));
+            window.location.href = "careerStart.html";
+        });
 
-        container.appendChild(card);
-    });
-
-    // -----------------------------------------------------------
-    // 3) Guardar selección y redirigir
-    // -----------------------------------------------------------
-
-    function selectFreestyler(index) {
-        const fs = freestylers[index];
-
-        const data = {
-            nombre: fs.nombre,
-            avatar: fs.avatar,
-            media: fs.media,
-            stats: fs.stats,
-            logros: fs.logros,
-            tipo: "real"
-        };
-
-        localStorage.setItem("freestylerSeleccionado", JSON.stringify(data));
-
-        // Redirigir al inicio del modo carrera
-        window.location.href = "careerStart.html";
+        cardsContainer.appendChild(card);
     }
 
+    // Cargar todos los JSON y crear cartas
+    freestylerFiles.forEach(file => {
+        fetch(file)
+            .then(res => res.json())
+            .then(f => crearCarta(f))
+            .catch(err => console.error(`Error cargando ${file}:`, err));
+    });
+
 });
+
+function crearCarta(f) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+        <img src="${f.avatar || 'img/default.png'}" alt="${f.nombre}">
+        <div class="name">${f.nombre}</div>
+        <div class="media">Media: ${calcularMedia(f.stats)}</div>
+        <div class="stats">
+            <div class="stat-item">Flow: ${f.stats.flow}</div>
+            <div class="stat-item">Punchline: ${f.stats.punchline}</div>
+            <div class="stat-item">Estructura: ${f.stats.estructura}</div>
+            <div class="stat-item">Respuesta: ${f.stats.respuesta}</div>
+            <div class="stat-item">Inteligencia: ${f.stats.inteligencia}</div>
+            <div class="stat-item">Agresividad: ${f.stats.agresividad}</div>
+        </div>
+    `;
+
+    card.addEventListener("click", () => {
+        localStorage.setItem("freestylerSeleccionado", JSON.stringify(f));
+        window.location.href = "careerStart.html";
+    });
+
+    cardsContainer.appendChild(card);
+}

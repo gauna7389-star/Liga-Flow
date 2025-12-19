@@ -1,26 +1,20 @@
-/* ===========================================================
-   MODO CARRERA - careerStart.js
-   Carga del jugador + stats completos + nivel + navegación
-   =========================================================== */
-
 /* ===============================
-   1) CARGAR FREESTYLER DEL STORAGE
-   =============================== */
+   MODO CARRERA - careerStart.js
+   Carga de cualquier freestyler (JSON o creado)
+=============================== */
 
-const data = localStorage.getItem("freestylerSeleccionado"); // Asegurate de guardar aquí desde crear.js
+// Obtenemos el freestyler seleccionado
+const storedData = localStorage.getItem("freestylerSeleccionado");
 
-if (!data) {
+if (!storedData) {
     alert("No hay freestyler seleccionado. Volviendo al menú…");
     window.location.href = "carrera.html";
 }
 
-const player = JSON.parse(data);
+// Intentamos parsear
+let player = JSON.parse(storedData);
 
-/* ===============================
-   2) ELEMENTOS DEL DOM
-   =============================== */
-
-// Avatar y básicos
+// ---- ELEMENTOS DOM ----
 const avatarEl = document.getElementById("cAvatar");
 const nameEl = document.getElementById("cName");
 const countryEl = document.getElementById("cCountry");
@@ -28,20 +22,19 @@ const bioEl = document.getElementById("cBio");
 const edadEl = document.getElementById("cEdad");
 const crewEl = document.getElementById("cCrew");
 const estiloSecEl = document.getElementById("cEstiloSec");
+const potencialEl = document.getElementById("cPotencial");
+const titulosEl = document.getElementById("cTitulos");
 
-// Stats individuales
+// Stats
 const stFlow = document.getElementById("stFlow");
 const stPunch = document.getElementById("stPunch");
 const stEstru = document.getElementById("stEstru");
 const stResp = document.getElementById("stResp");
 const stIntel = document.getElementById("stIntel");
 const stAgres = document.getElementById("stAgres");
-const stCarisma = document.getElementById("stCarisma");
 
-// Media general
+// Media y skills
 const mediaEl = document.getElementById("cMedia");
-
-// Skills
 const skillsEl = document.getElementById("cSkills");
 
 // Nivel / XP
@@ -49,115 +42,87 @@ const lvlEl = document.getElementById("cLevel");
 const xpEl = document.getElementById("cXp");
 const xpNextEl = document.getElementById("cXpNext");
 
-/* ===============================
-   3) CARGAR DATOS DEL JUGADOR
-   =============================== */
+// ---- FUNCIONES ----
+function mostrarPlayer(p){
+    // Básicos
+    avatarEl.src = p.avatar || "img/default.png";
+    nameEl.textContent = p.nombre || "Sin nombre";
+    countryEl.textContent = p.pais || "—";
+    bioEl.textContent = p.bio || "Este freestyler está listo para comenzar su camino en la Liga Flow.";
+    edadEl.textContent = p.edad ? `Edad: ${p.edad}` : "";
+    crewEl.textContent = p.crew ? `Crew: ${p.crew}` : "";
+    estiloSecEl.textContent = p.estiloSecundario ? `Estilo secundario: ${p.estiloSecundario}` : "";
+    potencialEl.textContent = p.potencial ? `Potencial: ${p.potencial}` : "";
 
-avatarEl.src = player.avatar || "img/default.png";
-nameEl.textContent = player.name || "Sin nombre";
-countryEl.textContent = player.pais || "—";
-bioEl.textContent = player.bio || "Este freestyler está listo para comenzar su camino en la Liga Flow.";
-edadEl.textContent = player.edad ? `Edad: ${player.edad}` : "";
-crewEl.textContent = player.crew ? `Crew: ${player.crew}` : "";
-estiloSecEl.textContent = player.estiloSecundario ? `Estilo secundario: ${player.estiloSecundario}` : "";
-
-// Stats
-const stats = player.stats || {};
-stFlow.textContent = stats.flow ?? "—";
-stPunch.textContent = stats.punchline ?? "—";
-stEstru.textContent = stats.estructura ?? "—";
-stResp.textContent = stats.respuesta ?? "—";
-stIntel.textContent = stats.inteligencia ?? "—";
-stAgres.textContent = stats.agresividad ?? "—";
-stCarisma.textContent = stats.carisma ?? "—";
-
-// Media general
-function calcularMedia() {
-    const s = stats;
-    const arr = [
-        s.flow, s.punchline, s.estructura,
-        s.respuesta, s.inteligencia, s.agresividad, s.carisma
-    ];
-    let suma = 0, cont = 0;
-    arr.forEach(v => { if(!isNaN(v)) { suma += v; cont++; } });
-    return cont > 0 ? Math.round(suma / cont) : 0;
-}
-mediaEl.textContent = calcularMedia();
-
-// Skills
-skillsEl.innerHTML = "";
-if(player.skills && player.skills.length>0){
-    player.skills.forEach(skill => {
-        const li = document.createElement("li");
-        li.textContent = skill;
-        skillsEl.appendChild(li);
-    });
-}
-
-// Color de tarjeta (opcional)
-if(player.color && avatarEl){
-    avatarEl.style.borderColor = player.color;
-}
-
-/* ===============================
-   4) SISTEMA DE NIVEL / XP
-   =============================== */
-
-if (!player.progression) player.progression = { level: 1, xp: 0, totalBattles: 0, wins: 0, season: 1 };
-lvlEl.textContent = player.progression.level;
-xpEl.textContent = player.progression.xp;
-xpNextEl.textContent = player.progression.level * 100;
-
-function agregarXP(cantidad) {
-    player.progression.xp += cantidad;
-    const xpNecesaria = player.progression.level * 100;
-
-    if(player.progression.xp >= xpNecesaria){
-        player.progression.xp -= xpNecesaria;
-        player.progression.level++;
-        alert(`¡SUBISTE DE NIVEL! Ahora eres nivel ${player.progression.level}`);
+    // Títulos
+    if(titulosEl) {
+        titulosEl.innerHTML = "";
+        if(p.titulos && p.titulos.length>0){
+            p.titulos.forEach(t => {
+                const li = document.createElement("li");
+                li.textContent = t;
+                titulosEl.appendChild(li);
+            });
+        }
     }
 
-    lvlEl.textContent = player.progression.level;
-    xpEl.textContent = player.progression.xp;
-    xpNextEl.textContent = player.progression.level * 100;
+    // Stats
+    const stats = p.stats || {};
+    stFlow.textContent = stats.flow ?? "—";
+    stPunch.textContent = stats.punchline ?? "—";
+    stEstru.textContent = stats.estructura ?? "—";
+    stResp.textContent = stats.respuesta ?? "—";
+    stIntel.textContent = stats.inteligencia ?? "—";
+    stAgres.textContent = stats.agresividad ?? "—";
 
-    guardarPartida();
+    // Media
+    mediaEl.textContent = calcularMedia(stats);
+
+    // Skills
+    if(skillsEl){
+        skillsEl.innerHTML = "";
+        if(p.skills && p.skills.length>0){
+            p.skills.forEach(skill=>{
+                const li = document.createElement("li");
+                li.textContent = skill;
+                skillsEl.appendChild(li);
+            });
+        }
+    }
+
+    // Color de tarjeta
+    if(p.color && avatarEl) avatarEl.style.borderColor = p.color;
+
+    // Nivel / XP
+    if(!p.progression) p.progression = { level: 1, xp: 0, totalBattles:0, wins:0, season:1 };
+    lvlEl.textContent = p.progression.level;
+    xpEl.textContent = p.progression.xp;
+    xpNextEl.textContent = p.progression.level * 100;
 }
 
-/* ===============================
-   5) GUARDAR PARTIDA
-   =============================== */
-function guardarPartida() {
+function calcularMedia(stats){
+    const arr = [
+        stats.flow, stats.punchline, stats.estructura,
+        stats.respuesta, stats.inteligencia, stats.agresividad
+    ];
+    let suma = 0, cont = 0;
+    arr.forEach(v=>{if(!isNaN(v)){suma+=v;cont++;}});
+    return cont>0?Math.round(suma/cont):0;
+}
+
+function guardarPartida(){
     localStorage.setItem("freestylerSeleccionado", JSON.stringify(player));
 }
 
-/* ===============================
-   6) BOTONES DE NAVEGACIÓN
-   =============================== */
-document.getElementById("btnEmpezarTemporada")?.addEventListener("click", () => {
-    alert("Próximamente: calendario, fechas y rivalidades 🔥");
-});
+// ---- BOTONES ----
+document.getElementById("btnEmpezarTemporada")?.addEventListener("click",()=>{alert("Próximamente: calendario, fechas y rivalidades 🔥");});
+document.getElementById("btnEntrenar")?.addEventListener("click",()=>{alert("Próximamente: modo entrenamiento 💪");});
+document.getElementById("btnPerfil")?.addEventListener("click",()=>{alert("Próximamente: perfil detallado 🏆");});
+document.getElementById("btnAjustes")?.addEventListener("click",()=>{alert("Configuración disponible pronto ⚙️");});
+document.getElementById("btnGuardar")?.addEventListener("click",()=>{guardarPartida(); alert("Partida guardada ✔");});
+document.getElementById("btnSalir")?.addEventListener("click",()=>{if(confirm("¿Seguro que querés salir al menú?")) window.location.href="carrera.html";});
 
-document.getElementById("btnEntrenar")?.addEventListener("click", () => {
-    alert("Próximamente: modo entrenamiento para subir stats 💪");
-});
-
-document.getElementById("btnPerfil")?.addEventListener("click", () => {
-    alert("Próximamente: perfil detallado, historial, logros 🏆");
-});
-
-document.getElementById("btnAjustes")?.addEventListener("click", () => {
-    alert("Configuración disponible pronto ⚙️");
-});
-
-document.getElementById("btnGuardar")?.addEventListener("click", () => {
-    guardarPartida();
-    alert("Partida guardada correctamente ✔");
-});
-
-document.getElementById("btnSalir")?.addEventListener("click", () => {
-    if(confirm("¿Seguro que querés salir al menú?")){
-        window.location.href = "carrera.html";
-    }
+// ---- INICIALIZAR ----
+document.addEventListener("DOMContentLoaded",()=>{
+    mostrarPlayer(player);
 });

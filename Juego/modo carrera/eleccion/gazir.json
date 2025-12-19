@@ -1,0 +1,33 @@
+{
+  "nombre": "Gazir",
+  "edad": 24,
+  "crew": "Flow Masters",
+  "pais": "España",
+  "estiloPrincipal": "Punchline",
+  "estiloSecundario": "Metriquero",
+  "color": "#ff4d00",
+  "avatar": "img/gazir.jpg",
+  "bio": "Gazir es considerado uno de los mejores freestylers del mundo, con punchlines precisos y un flow impresionante. Ha ganado múltiples competencias y sigue demostrando su dominio en cada batalla.",
+  "stats": {
+    "flow": 88,
+    "punchline": 95,
+    "estructura": 95,
+    "respuesta": 92,
+    "inteligencia": 97,
+    "agresividad": 96
+  },
+  "media": 94,
+  "skills": ["Double-Timer", "Golpe Crítico", "Modo Demonio", "Respuesta Instantánea"],
+  "titulos": [
+    "Red Bull Regional 2019",
+    "Red Bull Nacional 2021",
+    "Red Bull Nacional 2024",
+    "FMS España 2022",
+    "FMS España 2023",
+    "FMS Internacional"
+  ],
+  "potencial": 97,
+  "createdAt": "2025-12-05T16:30:00.000Z",
+  "level": 1,
+  "xp": 0
+}
